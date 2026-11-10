@@ -858,7 +858,7 @@ export default defineConfig({
                 el: 'CachyOS στο WSL',
                 es: 'CachyOS en WSL',
                 fr: 'CachyOS sur WSL',
-                ja: 'WSL 上の CachyOS',
+                ja: 'WSL 向け CachyOS',
                 ko: 'WSL에서 CachyOS 사용',
                 pl: 'CachyOS w WSL',
                 pt: 'CachyOS no WSL',
