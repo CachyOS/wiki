@@ -571,7 +571,7 @@ export default defineConfig({
                 de: 'Post-Install-Empfehlungen',
                 el: 'Προτάσεις μετά την εγκατάσταση',
                 es: 'Recomendaciones post-instalación',
-                fr: 'Recommendations Post-Installation',
+                fr: "Recommandations après l'installation",
                 ja: 'インストール後の推奨設定',
                 ko: '설치 후 권장 사항',
                 pl: 'Rekomendacje po instalacji',
