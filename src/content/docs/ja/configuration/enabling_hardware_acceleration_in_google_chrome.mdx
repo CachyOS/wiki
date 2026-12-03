@@ -328,7 +328,7 @@ UI のラグを防ぐには YouTube 設定の「アンビエントモード」�
 
 **補足**
 - CachyOS カーネル 7.0.10-2-cachyos, Mesa 26.1.1, GNOME (Wayland), 5120x1440 のディスプレイでテスト済みです。
-- `vivaldi://gpu` で Canvas, Compositing, Rasterization, Video Decode, Video Encode, WebGL, WebGPU, WebGPU interop が "Hardware accelerated" と表示されることを確認し、H264, H265, VP9, AV1 のデコードと H264, H265, AV1 のエンコードに対応していることを確認しています。
+- `vivaldi://gpu` で Canvas, Compositing, Rasterization, Video Decode, Video Encode, WebGL, WebGPU, WebGPU interop が "Hardware accelerated" と表示されることを確認し、H264, H265, VP9, AV1 のデコードと H264, H265 のエンコードに対応していることを確認しています。
 
 ### Vivaldi - NVIDIA RTX 5090 (icetea 提供)
 
@@ -350,7 +350,7 @@ UI のラグを防ぐには YouTube 設定の「アンビエントモード」�
 **補足**
 - `libva-nvidia-driver` が必要です。ドライバ 610.43.03, KDE Plasma (Wayland), Vivaldi 8.1 でテスト済みです。(2026年7月)
 - NVIDIA 環境では `VaapiIgnoreDriverChecks` が重要となります。これがなくてもデコードの初期化は行われ `vivaldi://gpu` では `Hardware accelerated` と表示されますが、ランタイムでデコードに失敗して (`vaEndPicture failed, VA error: internal decoding error`) 暗黙的にソフトウェアデコーダに戻ってしまいます。
-- そのため、確認は開発者ツールの「メディア」タブ (デコーダー名は `VaapiVideoDecoder`) と `nvidia-smi dmon -s u` (再生中に DEC の項目が 0 より大きい) で行ってください。`vivaldi://gpu` 単体では不十分です。
+- そのため、確認は開発者ツールの「メディア」タブ (デコーダー名は `VaapiVideoDecoder`) と `nvidia-smi dmon -s u` (再生中に DEC の項目が0以上) で行ってください。`vivaldi://gpu` 単体では不十分です。
 - `libva-nvidia-driver` 0.0.17 では AV1 デコードに不具合があります (上流の master では修正済みだが未リリース、[elFarto/nvidia-vaapi-driver#419](https://github.com/elFarto/nvidia-vaapi-driver/issues/419) 参照)。Youtube に VP9 を使用させるため、enhanced-h264ify などで AV1 をブロックしてください。
 
 ### Google Chrome - NVIDIA RTX 5070 (pisyukaev 提供)
@@ -371,7 +371,7 @@ UI のラグを防ぐには YouTube 設定の「アンビエントモード」�
 - **重要なフラグについて** `VaapiOnNvidiaGPUs` は、Chrome や Chromium で NVIDIA 製 GPU の VA-API を有効化するために必要です。この設定がない場合、Chrome が `vaapi_wrapper.cc` 内で NVIDIA 製デバイスを強制的にブロックし、暗黙的にソフトウェアデコードへ切り替わってしまいます。
 - 実行時のデコードの失敗を防ぐため、`VaapiIgnoreDriverChecks` の併用を推奨しています。
 - `AcceleratedVideoDecodeLinuxGL` を指定すると、ANGLE の OpenGL バックエンド経由でハードウェアアクセラレーションによるデコードが有効になります。
-- **動作確認済み:** `chrome://gpu` の "Video Acceleration Information" で対応デコードとして H264 (baseline, main, high), VP8, VP9 (profile0, profile2), HEVC (main, main 10, main still-picture), AV1 が表示されます。
+- **動作確認済:** `chrome://gpu` の "Video Acceleration Information" で対応デコードとして H264 (baseline, main, high), VP8, VP9 (profile0, profile2), HEVC (main, main 10, main still-picture), AV1 が表示されます。
 - **確認手順:** `chrome://gpu` を開き "Video Acceleration Information" にデコード対応コーデックが一覧表示されていることを確認したあと、HEVC 動画を再生し、開発者ツール の「メディア」タブでアクティブなデコーダーが `VaapiVideoDecoder` になっているか確認してください。
 - `--ozone-platform=wayland` フラグは不要です。CachyOS 環境では Chrome が自動で Wayland を検出します。もし問題が発生した場合は、明示的に `--ozone-platform=wayland` を追加してください。
 
@@ -403,9 +403,9 @@ UI のラグを防ぐには YouTube 設定の「アンビエントモード」�
 ```
 
 **補足**
-- ドライバ: NVIDIA 615.71.09, `libva-nvidia-driver` 0.0.18-1.1
-- Vivaldi バージョン: 8.2.4133.52 (Official Build) (x86_64)
-- `vainfo` (ドライバ: VA-API NVDEC driver [direct backend]) と `nvidia-smi dmon` で動作を確認済みです。
+- ドライバ: NVIDIA 615.71.09, libva-nvidia-driver 0.0.18-1.1
+- Vivaldi のバージョン: 8.2.4133.52 (公式ビルド) (x86_64)
+- `vainfo` (ドライバ: `VA-API NVDEC driver [direct backend]`) および `nvidia-smi dmon` で動作を確認しています。
 - このドライババージョンでは `VaapiVideoDecoder` と `VaapiIgnoreDriverChecks` は不要です。
-- AV1 の動作を確認済みです: AV1 再生時 (`av01` コーデック) に開発者ツールの「メディア」パネルで Decoder name として `VaapiVideoDecoder` が表示されます。
-- `vainfo` で AV1 プロファイルがサポート対象 (`VAProfileAV1Profile0`) として一覧表示されます。
+- AV1 動作確認済: AV1 動画 (av01 コーデック) の再生中、開発者ツールの「メディア」タブでデコーダー名が `VaapiVideoDecoder` と表示されます。
+- `vainfo` でサポート対象として AV1 プロファイル (`VAProfileAV1Profile0`) が表示されます。
