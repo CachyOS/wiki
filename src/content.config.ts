@@ -17,6 +17,11 @@ export const collections = {
     schema: i18nSchema({
       extend: z.object({
         'banner.outdated': z.string().optional(),
+        'banner.translationAvailable.title': z.string().optional(),
+        'banner.translationAvailable.message': z.string().optional(),
+        'banner.translationAvailable.button': z.string().optional(),
+        'banner.translationAvailable.hintDesktop': z.string().optional(),
+        'banner.translationAvailable.hintMobile': z.string().optional(),
       }),
     }),
   }),
