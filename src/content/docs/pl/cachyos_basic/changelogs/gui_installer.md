@@ -308,7 +308,7 @@ ai_translated: true
 - **ISO**: Dodano automatyczne wykrywanie podczas uruchamiania ISO w celu zidentyfikowania karty GPU NVIDIA w systemie i załadowania odpowiedniego modułu (np. nvidia-open, nvidia), zapewniając lepsze wsparcie dla serii 10xx i starszych.
 - **Plymouth**: Dodano nową animację Plymouth.
   - Podziękowania dla Erena ([https://github.com/erenyldz89](https://github.com/erenyldz89)) za pracę nad tym elementem!
-- **Przeglądarka**: Cachy-Browser został wycofany. Teraz jako domyślną preinstalowaną przeglądarkę dostarczamy Firefoksa. Poradnik dotyczący migracji profili do Firefoksa (i jego forków) znajdziesz tutaj: [https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
+- **Przeglądarka**: Cachy-Browser został wycofany. Teraz jako domyślną preinstalowaną przeglądarkę dostarczamy Firefoksa. Poradnik dotyczący migracji profili do Firefoksa (i jego forków) znajdziesz tutaj: [https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
 - **netinstall**: Dodano kcalc, filelight, plymouth-kcm oraz kio-admin do instalacji KDE.
 - **mkinitcpio**: Domyślnie wyłączono zapasowy obraz initramfs (fallback). Pozwoli to zaoszczędzić sporo miejsca.
 - **Serwery lustrzane**: Dodano nowy serwer lustrzany 10 Gbps w Bangladeszu. Podziękowania dla Limdy za jego hostowanie!

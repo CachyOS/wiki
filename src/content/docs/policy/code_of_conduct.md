@@ -1,8 +1,7 @@
 ---
 title: Code of Conduct
+description: CachyOS Contributor Covenant Code of Conduct
 ---
-
-# Contributor Covenant Code of Conduct
 
 ## Our Pledge
 

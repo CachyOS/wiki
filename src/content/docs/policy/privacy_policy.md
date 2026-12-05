@@ -1,5 +1,6 @@
 ---
 title: Privacy Policy
+description: How CachyOS collects, uses, and protects your personal information
 ---
 
 ## 1. Introduction

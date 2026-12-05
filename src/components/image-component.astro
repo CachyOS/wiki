@@ -1,14 +1,45 @@
 ---
-import getImgPath from './images';
-import Image from './Image.tsx';
+import resolveOptimizedImage, { type ImageInput } from './images';
 
 interface Props {
-  imgsrc: string | object;
+  imgsrc: ImageInput;
+  alt?: string;
+  caption?: string;
+  loading?: 'lazy' | 'eager';
 }
 
-const { imgsrc } = Astro.props;
-
-const convertedImg = await getImgPath(imgsrc);
+const { imgsrc, alt, caption, loading = 'lazy' } = Astro.props;
+const image = await resolveOptimizedImage(imgsrc);
+const resolvedAlt = alt ?? caption ?? image?.fallbackAlt ?? '';
 ---
 
-<Image client:visible imgsrc={convertedImg} />
+{
+  image ? (
+    <figure class="cachy-image">
+      <button
+        type="button"
+        class="cachy-image__trigger"
+        data-lightbox-src={image.fullSrc}
+        data-lightbox-alt={resolvedAlt}
+        aria-label={`Zoom image: ${resolvedAlt}`}
+      >
+        <img
+          src={image.src}
+          width={image.width}
+          height={image.height}
+          alt={resolvedAlt}
+          loading={loading}
+          decoding="async"
+        />
+      </button>
+      {caption && <figcaption class="cachy-image__caption">{caption}</figcaption>}
+    </figure>
+  ) : (
+    <p class="cachy-image__missing">Image not found</p>
+  )
+}
+
+<script>
+  import { initLightbox } from './lightbox';
+  initLightbox();
+</script>

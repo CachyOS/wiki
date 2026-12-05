@@ -1,5 +1,6 @@
 ---
 title: Trademark Policy
+description: Guidelines for using the CachyOS name, logo, and trademarks
 ---
 
 CachyOS Trademark Policy

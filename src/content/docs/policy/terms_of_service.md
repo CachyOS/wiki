@@ -1,5 +1,6 @@
 ---
 title: Terms of Service
+description: Terms governing the use of CachyOS websites, forums, wiki, and related services
 ---
 
 ## 1. Scope of the Terms of Service
