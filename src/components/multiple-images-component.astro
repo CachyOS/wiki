@@ -1,17 +1,51 @@
 ---
-import getImgPath from './images';
-import MultipleImages from './MultipleImages.tsx';
+import resolveOptimizedImage, { type ImageInput } from './images';
 
 interface Props {
-  images: object[];
+  images: ImageInput[];
+  alts?: string[];
 }
 
-const { images } = Astro.props;
+const { images, alts = [] } = Astro.props;
+const resolvedImages = (
+  await Promise.all(images.map((img) => resolveOptimizedImage(img, 900)))
+).filter((img): img is NonNullable<typeof img> => img !== null);
 
-let requestedImages = [];
-for (const image of images) {
-  requestedImages.push(await getImgPath(image));
-}
+const groupId = `gallery-${Math.random().toString(36).slice(2, 9)}`;
 ---
 
-<MultipleImages client:visible images={requestedImages} />
+{
+  resolvedImages.length > 0 ? (
+    <div class="cachy-gallery" role="group" aria-label="Screenshot gallery">
+      {resolvedImages.map((image, index) => {
+        const resolvedAlt = alts[index] ?? image.fallbackAlt;
+        return (
+          <button
+            type="button"
+            class="cachy-gallery__item"
+            data-lightbox-group={groupId}
+            data-lightbox-src={image.fullSrc}
+            data-lightbox-alt={resolvedAlt}
+            aria-label={`Open image ${index + 1} of ${resolvedImages.length}: ${resolvedAlt}`}
+          >
+            <img
+              src={image.src}
+              width={image.width}
+              height={image.height}
+              alt={resolvedAlt}
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+        );
+      })}
+    </div>
+  ) : (
+    <p class="cachy-image__missing">Images not found</p>
+  )
+}
+
+<script>
+  import { initLightbox } from './lightbox';
+  initLightbox();
+</script>
