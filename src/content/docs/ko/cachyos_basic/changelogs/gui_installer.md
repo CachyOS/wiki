@@ -308,7 +308,7 @@ ai_translated: true
 - **ISO**: ISO 부팅 중 시스템의 NVIDIA GPU를 식별하고 적절한 모듈(예: nvidia-open, nvidia)을 로드하는 자동 감지를 추가하여 10xx 시리즈 및 이전 GPU 지원을 개선했습니다.
 - **Plymouth**: 새 Plymouth 애니메이션을 추가했습니다.
   - 이 작업을 해준 Eren([https://github.com/erenyldz89](https://github.com/erenyldz89))에게 감사드립니다!
-- **Browser**: Cachy-Browser는 deprecated되었습니다. 이제 기본 사전 설치 브라우저로 Firefox를 제공합니다. Firefox와 그 포크로 프로필을 이전하는 가이드는 여기에서 확인할 수 있습니다: [https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
+- **Browser**: Cachy-Browser는 deprecated되었습니다. 이제 기본 사전 설치 브라우저로 Firefox를 제공합니다. Firefox와 그 포크로 프로필을 이전하는 가이드는 여기에서 확인할 수 있습니다: [https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
 - **netinstall**: KDE 설치에 kcalc, filelight, plymouth-kcm, kio-admin을 추가했습니다.
 - **mkinitcpio**: fallback initramfs를 기본으로 비활성화했습니다. 상당한 공간을 절약할 수 있습니다.
 - **Mirrors**: 방글라데시에 새 10 Gbps 미러를 추가했습니다. 호스팅해준 Limda에게 감사드립니다!

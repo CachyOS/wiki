@@ -306,7 +306,7 @@ ai_translated: true
 - **ISO**: Добавено автоматично откриване при зареждане на ISO, което идентифицира NVIDIA GPU на системата и зарежда подходящия модул (напр. nvidia-open, nvidia), осигурявайки по-добра поддръжка за серия 10xx и по-стари.
 - **Plymouth**: Добавена нова Plymouth анимация.
   - Благодарности на Eren ([https://github.com/erenyldz89](https://github.com/erenyldz89)) за работата по това!
-- **Браузър**: Cachy-Browser е отхвърлен. Вече предоставяме Firefox като предварително инсталиран браузър по подразбиране. Ръководство за мигриране на профили към Firefox (и неговите форкове) може да намерите тук: [https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
+- **Браузър**: Cachy-Browser е отхвърлен. Вече предоставяме Firefox като предварително инсталиран браузър по подразбиране. Ръководство за мигриране на профили към Firefox (и неговите форкове) може да намерите тук: [https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
 - **netinstall**: Добавени kcalc, filelight, plymouth-kcm и kio-admin към инсталацията на KDE.
 - **mkinitcpio**: Деактивиран fallback initramfs по подразбиране. Това ще спести значително пространство.
 - **Огледала (Mirrors)**: Добавено ново 10 Gbps огледало в Бангладеш. Благодарности на Limda за хостването!

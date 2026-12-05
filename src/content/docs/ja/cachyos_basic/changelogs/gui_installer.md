@@ -307,7 +307,7 @@ sidebar:
 * **ISO:** ISO 起動時にシステムの NVIDIA GPU を自動検出し、適切なモジュール (例: `nvidia-open`、`nvidia`) を読み込む機能を追加。10xx シリーズ以前のサポートを改善しました
 * **Plymouth:** 新しい Plymouth アニメーションを追加
   * 制作に協力してくれた Eren 氏 ([https://github.com/erenyldz89](https://github.com/erenyldz89)) に感謝します！
-* **ブラウザ:** Cachy-Browser は非推奨となり、デフォルトのプリインストールブラウザとして Firefox を提供するようになりました。Firefox (およびそのフォーク) へのプロファイル移行ガイドはこちらにあります: [https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
+* **ブラウザ:** Cachy-Browser は非推奨となり、デフォルトのプリインストールブラウザとして Firefox を提供するようになりました。Firefox (およびそのフォーク) へのプロファイル移行ガイドはこちらにあります: [https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
 * **netinstall:** KDE のインストールに `kcalc`、`filelight`、`plymouth-kcm`、`kio-admin` を追加
 * **mkinitcpio:** デフォルトでフォールバック initramfs の生成を無効化。これによりかなりのディスク容量を節約できます
 * **ミラー:** バングラデシュに新しい 10 Gbps ミラーを追加。ホスティングしてくれた Limda に感謝します！

@@ -316,7 +316,7 @@ sidebar:
 - **ISO**: Adicionada deteção automática durante o arranque da ISO para identificar a GPU NVIDIA do sistema e carregar o módulo apropriado (ex: nvidia-open, nvidia), oferecendo melhor suporte para a série 10xx e anteriores.
 - **Plymouth**: Adicionada uma nova animação Plymouth.
   - Agradecimentos ao Eren ([https://github.com/erenyldz89](https://github.com/erenyldz89)) pelo trabalho neste componente!
-- **Navegador**: O Cachy-Browser foi descontinuado. Agora fornecemos o Firefox como o navegador predefinido pré-instalado. Um guia para migrar perfis para o Firefox (e derivados) pode ser encontrado aqui: [https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
+- **Navegador**: O Cachy-Browser foi descontinuado. Agora fornecemos o Firefox como o navegador predefinido pré-instalado. Um guia para migrar perfis para o Firefox (e derivados) pode ser encontrado aqui: [https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
 - **netinstall**: Adicionados kcalc, filelight, plymouth-kcm e kio-admin à instalação KDE.
 - **mkinitcpio**: Desativado o initramfs de fallback por predefinição. Isto irá poupar uma quantidade significativa de espaço.
 - **Mirrors**: Adicionado um novo mirror de 10 Gbps no Bangladesh. Agradecimentos ao Limda por alojar este mirror!

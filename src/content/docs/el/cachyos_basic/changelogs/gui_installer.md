@@ -307,7 +307,7 @@ ai_translated: true
 - **ISO:** Προσθήκη αυτόματου εντοπισμού κατά την εκκίνηση του ISO για την αναγνώριση της κάρτας γραφικών NVIDIA του συστήματος και τη φόρτωση του κατάλληλου αρθρώματος (π.χ. nvidia-open, nvidia), παρέχοντας καλύτερη υποστήριξη για τη σειρά 10xx και παλαιότερες.
 - **Plymouth:** Προσθήκη νέου εφέ κίνησης στο Plymouth.
   - Ευχαριστούμε τον Eren ([https://github.com/erenyldz89](https://github.com/erenyldz89)) για την εργασία του πάνω σε αυτό!
-- **Πρόγραμμα περιήγησης:** Το Cachy-Browser έχει καταργηθεί. Πλέον παρέχουμε το Firefox ως το προεπιλεγμένο, προεγκατεστημένο πρόγραμμα περιήγησης. Ένας οδηγός για τη μεταφορά των προφίλ στο Firefox (και στα παράγωγά του) βρίσκεται εδώ: [https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox).
+- **Πρόγραμμα περιήγησης:** Το Cachy-Browser έχει καταργηθεί. Πλέον παρέχουμε το Firefox ως το προεπιλεγμένο, προεγκατεστημένο πρόγραμμα περιήγησης. Ένας οδηγός για τη μεταφορά των προφίλ στο Firefox (και στα παράγωγά του) βρίσκεται εδώ: [https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox).
 - **Netinstall:** Προσθήκη των kcalc, filelight, plymouth-kcm και kio-admin στην εγκατάσταση του KDE.
 - **mkinitcpio:** Απενεργοποίηση του εφεδρικού initramfs από προεπιλογή. Αυτό εξοικονομεί σημαντικό αποθηκευτικό χώρο.
 - **Είδωλα διακομιστών:** Προσθήκη νέου ειδώλου 10 Gbps στο Μπαγκλαντές. Ευχαριστούμε τη Limda για τη φιλοξενία!
