@@ -1,6 +1,5 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import starlightKbd from 'starlight-kbd';
 import lunaria from '@lunariajs/starlight';
@@ -43,12 +42,11 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   integrations: [
-    react(),
     starlight({
       locales,
       plugins,
       routeMiddleware,
-      favicon: '/favicon.png',
+      favicon: '/favicon.svg',
       lastUpdated: true,
       customCss: ['./src/tailwind.css'],
       title: 'CachyOS',
@@ -190,6 +188,7 @@ export default defineConfig({
             },
             {
               label: 'ISO Changelogs',
+              collapsed: true,
               items: [{ autogenerate: { directory: 'cachyos_basic/changelogs' } }],
               translations: {
                 cs: 'Seznamy změn ISO',
@@ -200,6 +199,7 @@ export default defineConfig({
                 ja: 'ISO 更新ログ',
                 ko: 'ISO 변경 로그',
                 pl: 'Dzienniki zmian ISO',
+                pt: 'Registos de alterações ISO',
                 ru: 'Журналы изменений ISO',
                 sk: 'Záznamy zmien ISO',
                 bg: 'Списък на промените',
@@ -379,6 +379,21 @@ export default defineConfig({
                 },
                 {
                   label: 'T2 MacBook',
+                  translations: {
+                    cs: 'T2 MacBook',
+                    de: 'T2 MacBook',
+                    el: 'T2 MacBook',
+                    es: 'T2 MacBook',
+                    fr: 'MacBook T2',
+                    ja: 'T2 MacBook',
+                    ko: 'T2 MacBook',
+                    pl: 'T2 MacBook',
+                    pt: 'T2 MacBook',
+                    ru: 'T2 MacBook',
+                    sk: 'T2 MacBook',
+                    bg: 'T2 MacBook',
+                    zh: 'T2 MacBook',
+                  },
                   link: 'installation/installation_t2macbook',
                 },
               ],
@@ -424,6 +439,21 @@ export default defineConfig({
             },
             {
               label: 'CachyOS Recovery',
+              translations: {
+                cs: 'Obnovení CachyOS',
+                de: 'CachyOS-Wiederherstellung',
+                el: 'Ανάκτηση CachyOS',
+                es: 'Recuperación de CachyOS',
+                fr: 'Récupération CachyOS',
+                ja: 'CachyOS リカバリ',
+                ko: 'CachyOS 복구',
+                pl: 'Odzyskiwanie CachyOS',
+                pt: 'Recuperação do CachyOS',
+                ru: 'Восстановление CachyOS',
+                sk: 'Obnovenie CachyOS',
+                bg: 'Възстановяване на CachyOS',
+                zh: 'CachyOS 恢复工具',
+              },
               link: 'features/cachyos_recovery',
             },
             {
@@ -562,6 +592,21 @@ export default defineConfig({
             },
             {
               label: 'Easy Anti-Cheat (Linux v2)',
+              translations: {
+                cs: 'Easy Anti-Cheat (Linux v2)',
+                de: 'Easy Anti-Cheat (Linux v2)',
+                el: 'Easy Anti-Cheat (Linux v2)',
+                es: 'Easy Anti-Cheat (Linux v2)',
+                fr: 'Easy Anti-Cheat (Linux v2)',
+                ja: 'Easy Anti-Cheat (Linux v2)',
+                ko: 'Easy Anti-Cheat (Linux v2)',
+                pl: 'Easy Anti-Cheat (Linux v2)',
+                pt: 'Easy Anti-Cheat (Linux v2)',
+                ru: 'Easy Anti-Cheat (Linux v2)',
+                sk: 'Easy Anti-Cheat (Linux v2)',
+                bg: 'Easy Anti-Cheat (Linux v2)',
+                zh: 'Easy Anti-Cheat (Linux v2)',
+              },
               link: 'configuration/easy_anti_cheat',
             },
             {
@@ -737,6 +782,7 @@ export default defineConfig({
             },
             {
               label: 'Desktop Environments',
+              collapsed: true,
               items: [{ autogenerate: { directory: 'configuration/desktop_environments' } }],
               translations: {
                 cs: 'Desktopová prostředí',
@@ -758,6 +804,7 @@ export default defineConfig({
         },
         {
           label: 'Virtualization',
+          collapsed: true,
           translations: {
             cs: 'Virtualizace',
             de: 'Virtualisierung',
@@ -873,6 +920,7 @@ export default defineConfig({
         },
         {
           label: 'Support',
+          collapsed: true,
           translations: {
             cs: 'Podpora',
             de: 'Unterstützung',
@@ -931,6 +979,7 @@ export default defineConfig({
         },
         {
           label: 'Policy',
+          collapsed: true,
           translations: {
             cs: 'Podmínky',
             de: 'Regeln',
@@ -1051,6 +1100,7 @@ export default defineConfig({
                 es: 'Política de marcas',
                 fr: 'Politique des marques',
                 ja: '商標ポリシー',
+                ko: '상표 정책',
                 pl: 'Polityka znaków towarowych',
                 ru: 'Политика товарных знаков',
                 sk: 'Zásady ochrannej známky',
