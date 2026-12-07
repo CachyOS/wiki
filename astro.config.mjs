@@ -104,13 +104,6 @@ export default defineConfig({
             content: site + 'og.jpg?v=1',
           },
         },
-        {
-          tag: 'meta',
-          attrs: {
-            property: 'twitter:image',
-            content: site + 'og.jpg?v=1',
-          },
-        },
       ],
       sidebar: [
         {
