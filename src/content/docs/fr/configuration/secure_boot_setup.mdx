@@ -4,7 +4,6 @@ description: Configurer le démarrage sécurisé avec sbctl après avoir install
 tableOfContents:
   minHeadingLevel: 1
   maxHeadingLevel: 4
-ai_translated: true
 ---
 
 import ImageComponent from '~/components/image-component.astro';
@@ -17,11 +16,18 @@ celles de Microsoft, afin qu'un double démarrage Windows continue de fonctionne
 ne doivent pas être signés à nouveau avec vos propres clés.
 :::
 
+:::tip[Easy Anti-Cheat]
+Pour jouer à des jeux utilisant Easy Anti-Cheat Linux v2, suivez plutôt le [guide Easy Anti-Cheat](/configuration/easy_anti_cheat).
+Il configure Secure Boot dès le départ ; vous n'avez donc pas besoin de consulter ce guide au préalable. Il enregistre vos propres clés
+avec celles de Microsoft, ce qui permet au double démarrage avec Windows de continuer à fonctionner. Il utilise également le noyau signé
+par CachyOS et systemd-boot, qui ne doivent pas être signés à nouveau avec vos propres clés.
+:::
+
 ## Pré-configuration
 
 ### Gestionnaire de démarrage GRUB
 
-Si vous utilisez GRUB, exécutez la commande suivante pour activer la prise en charge du démarrage sécurisé sur GRUB en utilisant les clés CA.
+Si vous utilisez GRUB, exécutez la commande suivante pour activer la prise en charge du **démarrage sécurisé** (Secure Boot) sur GRUB en utilisant les clés CA.
 
 ```bash
 sudo grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=cachyos --modules="tpm" --disable-shim-lock
@@ -34,7 +40,7 @@ N'exécutez cette commande que si vous avez réellement besoin du démarrage sé
 
 ### Activer le mode de configuration (Setup Mode) dans l'UEFI
 
-Tout d'abord, nous devons aller dans les paramètres du microprogramme (firmware) et régler le mode de démarrage sécurisé sur « Setup Mode ». Vous pouvez redémarrer
+Tout d'abord, nous devons aller dans les paramètres du microprogramme (firmware) et régler le mode de démarrage sur « Setup Mode ». Vous pouvez redémarrer
 depuis un système déjà en cours d'exécution vers les paramètres du microprogramme avec la commande suivante.
 
 ```bash
@@ -44,7 +50,7 @@ systemctl reboot --firmware-setup
 <br />
 <ImageComponent imgsrc={import('~/assets/images/ideapad-bios-secure-boot.jpg')} />
 
-Voici à quoi ressemble le BIOS sur un Lenovo Ideapad 5 Pro. Réinitialisez en mode configuration ou restaurez les clés d'usine et redémarrez dans le système.
+Voici à quoi ressemble le BIOS sur un Lenovo Ideapad 5 Pro. Réinitialisez en mode configuration et redémarrez dans le système.
 
 #### Réinitialisation automatique
 
@@ -56,24 +62,39 @@ celle-ci doit être refusée car elle provoquera une réinitialisation du systè
 
 #### Aucun mode de configuration
 
-Certaines cartes mères MSI et ASUS ne disposent pas d'un mode de configuration (Setup Mode).
+Cependant, certaines cartes mères MSI n'ont pas de mode de configuration. Pour obtenir le même effet, réglez le mode de démarrage sécurisé (Secure Boot Mode) sur « custom » (ceci est important car avec le mode par défaut vous risquez de ne pas pouvoir démarrer CachyOS via le chargeur d'amorçage !). Ensuite, accédez à la section « gestion des clés » et suivez les deux étapes illustrées dans l'image ci-dessous :
+
+#### Réinitialisation automatique
+
+Sur certaines cartes mères Gigabyte « Réinitialiser vers le mode de configuration » (reset to setup mode) est immédiatement suivie par la boîte de dialogue « Réinitialiser sans enregistrer » :
+<ImageComponent imgsrc={import('~/assets/images/gigabyte-reset-without-saving 01.jpg')} />
+<ImageComponent imgsrc={import('~/assets/images/gigabyte-reset-without-saving 02.jpg')} />
+Au moment de la seconde boîte de dialogue il faut sélectionner « Non » car cela entraînerait une réinitialisation du système, puis désactiverait le mode de configuration !
+Démarrez plutôt directement le système d'exploitation (cliquez sur « Enregistrer et quitter », puis sélectionnez votre chargeur d'amorçage dans la priorité de démarrage).
+
+#### Pas de mode de configuration
+
+Certaines cartes mères MSI et ASUS ne disposent pas d'un mode de configuration.
 
 ##### MSI
 
-Réglez le mode de démarrage sécurisé (Secure Boot Mode) sur « custom » et sélectionnez l'option de compatibilité « maximum security » (ceci est important : avec le mode par défaut, vous risquez de ne pas pouvoir démarrer CachyOS depuis votre gestionnaire de démarrage !). Ensuite, accédez à « key management » (gestion des clés) et suivez les deux étapes illustrées dans l'image ci-dessous :
+Réglez le mode du démarrage sécurisé sur « custom » et sélectionnez l'option de compatibilité « sécurité maximale » (c'est important : avec le mode par défaut, vous risquez de ne pas pouvoir démarrer CachyOS à partir de votre chargeur d'amorçage !). Ensuite, accédez à la section « gestion des clés » et suivez les deux étapes illustrées dans l'image ci-dessous :
 <br />
 <ImageComponent imgsrc={import('~/assets/images/MSI-bios-secure-boot.jpg')} />
 
 ##### ASUS
+Accédez au Démarrage (Boot) → Démarrage sécurisé (Secure Boot), réglez le mode de démarrage sur Custom, puis ouvrez la gestion des clés (Key Management) et sélectionnez « Supprimer toutes les variables du démarrage sécurisé » (Delete all Secure Boot Variables).
 
-accédez à Boot → Secure Boot, réglez Secure Boot Mode sur Custom, puis ouvrez Key Management et sélectionnez « Delete all Secure Boot Variables ».
+#### Installation de sbctl & enregistrement des clés
 
-#### Installation de sbctl et enregistrement des clés
+Avant de continuer, assurez-vous que `sbctl` est installé, sinon effectuez la commande suivante :
+```bash title="Ouvrez un terminal et exécutez la commande suivante"
+sudo pacman -S sbctl
+```
+Maintenant que `sbctl` est installé, vous devez le configurer et enregistrer vos clés dans le micrologiciel. Cette procédure est assez simple, il suffit de suivre les étapes ci-dessous.
 
-Avant de continuer, assurez-vous de vérifier si `sbctl` est installé.
-
-[sbctl](https://github.com/Foxboron/sbctl) est un gestionnaire de clés de démarrage sécurisé convivial, capable de configurer le démarrage sécurisé,
-d'offrir des fonctionnalités de gestion des clés et d'assurer le suivi des fichiers qui doivent être signés dans la chaîne de démarrage.
+[sbctl](https://github.com/Foxboron/sbctl) est un gestionnaire de clés de démarrage sécurisé et convivial, capable de configurer le démarrage sécurisé,
+offrant des fonctionnalités de gestion des clés et assurant le suivi des fichiers qui doivent être signés dans la chaîne de démarrage.
 
 <details>
     <summary>Comment installer sbctl</summary>
@@ -122,11 +143,11 @@ Maintenant que `sbctl` est installé, vous devez configurer sbctl et enregistrer
     </details>
 
     :::caution[Cartes mères ASUS / Gigabyte — Ne pas utiliser `--firmware-builtin`]
-    Sur certaines cartes mères ASUS et Gigabyte, l'utilisation de l'option `--firmware-builtin` entraîne
+    Sur certaines cartes mères ASUS et Gigabyte, l'utilisation de la commande `--firmware-builtin` entraîne
     la création de doublons dans les variables de clés EFI (p. ex. `builtin-db` apparaît plusieurs
     fois dans `Vendor Keys`).
     Lorsque vous activez ensuite le démarrage sécurisé dans les paramètres UEFI, la carte détecte
-    cette structure de clés incohérente et déclenche une **Secure Boot Violation** avant que le gestionnaire
+    cette structure de clés incohérente et indique une **Secure Boot Violation** avant que le gestionnaire
     de démarrage ne puisse se charger.
 
     Utilisez uniquement `--microsoft` sur les cartes mères ASUS / Gigabyte :
@@ -157,9 +178,9 @@ Maintenant que `sbctl` est installé, vous devez configurer sbctl et enregistrer
     </details>
 
     :::note[Le mode de configuration indique Activé ?]
-    Si `Setup Mode` indique **Enabled** (Activé), accédez aux paramètres du microprogramme et **désactivez temporairement le démarrage sécurisé**.
-    Redémarrez dans le système, vérifiez à nouveau l'état de sbctl, poursuivez avec la [Signature de l'image du noyau et du gestionnaire de démarrage](#signature-de-limage-du-noyau-et-du-gestionnaire-de-démarrage)
-    ci-dessous, puis redémarrez et réactivez le démarrage sécurisé dans les paramètres du microprogramme.
+    Si le `mode de configuration` (Setup Mode) montre qu'il est **Activé** (Enabled), accédez aux paramètres du microprogramme et **désactivez temporairement le démarrage sécurisé**.
+    Redémarrez le système, vérifiez à nouveau l'état de sbctl, continuez avec la [Signature de l'image du noyau et du gestionnaire de démarrage](#signature-de-limage-du-noyau-et-du-gestionnaire-de-démarrage)
+    (voir ci-dessous), puis redémarrez et réactivez le démarrage sécurisé dans les paramètres du microprogramme.
     :::
 
 </Steps>
@@ -193,14 +214,14 @@ Pour activer l'enregistrement automatique de la somme de contrôle de configurat
 ENABLE_ENROLL_LIMINE_CONFIG=yes
 ```
 
-Procédez à la génération d'un hachage pour l'image d'accueil de Limine :
+Généreration d'un hachage pour l'image d'accueil de Limine:
 
-:::note[Des permissions root sont requises pour effectuer les étapes suivantes, assurez-vous d'utiliser sudo ou de passer à l'utilisateur root avant de continuer.]
+:::note[Si cette étape est ignoré et que le fond d'écran n'est pas haché Limine sera blanc avec un constraste élevé. Les droits d'administrateur sont nécessaires pour effectuer les étapes suivantes. Veillez à utiliser la commande « sudo » ou à passer en mode administrateur avant de continuer.]
 :::
 
 <Steps>
 
-1. Vérifiez le nom et le chemin d'accès actuels de l'image d'accueil dans le fichier de configuration :
+1. Vérifiez le nom et le chemin d'accès actuels de l'image de démarrage dans le fichier de configuration :
     ```sh title="Ouvrez un terminal et exécutez la commande suivante :"
     sudo cat /boot/limine.conf
     ```
@@ -208,25 +229,26 @@ Procédez à la génération d'un hachage pour l'image d'accueil de Limine :
     ```sh
     wallpaper: boot():/limine-splash.png
     ```
-2. Générez un hachage BLAKE2B pour l'image d'accueil et ajoutez-le au chemin d'accès dans le fichier de configuration :
+2. Générez un hachage BLAKE2B pour l'image d'accueil et ajoutez-le à la fin du chemin d'accès dans le fichier de configuration :
     ```sh title="Exécutez la commande suivante en remplaçant le chemin d'accès par celui que vous avez trouvé à l'étape précédente :"
     sudo b2sum /boot/limine-splash.png
     ```
-    Cela produira un hachage comme dans cet exemple :
+    # Le code suivant est un exemple
+    Cela produira un hachage similaire à celui de l'exemple ci-dessous :
     ```sh
     75205d08fa9c61599897857e861d6b2f6da25465183fc4cc9efecffb22ee630efb510f2ef1b17677db94c28d5c69ad2ceb4d3892f5bec9cfa65c97b5ba16f52f
     ```
-3. Après avoir copié le hachage nouvellement généré à l'étape précédente, ouvrez le fichier de configuration avec un éditeur de texte et ajoutez le hachage au chemin d'accès de l'image d'accueil, comme ceci :
+3. Après avoir copié le hachage nouvellement généré à l'étape précédente, ouvrez le fichier de configuration à l'aide d'un éditeur de texte (ex : `sudo nano /boot/limine.conf` CTRL + O pour sauvegarder, Entrée pour valider, CTRL + X pour fermer) et ajoutez le hachage à la fin du chemin d'accès de l'image d'accueil, comme suit :
     :::note[N'utilisez pas l'exemple de hachage ci-dessus ; veillez à utiliser celui que vous avez généré à l'étape précédente.]
     :::
     ```sh
     wallpaper: boot():/limine-splash.png#75205d08fa9c61599897857e861d6b2f6da25465183fc4cc9efecffb22ee630efb510f2ef1b17677db94c28d5c69ad2ceb4d3892f5bec9cfa65c97b5ba16f52f
     ```
-    Comme vous pouvez le voir, le hachage est ajouté au chemin d'accès à l'aide du symbole `#`. Enregistrez le fichier après avoir effectué cette modification.
+    Le hachage est ajouté à la fin du chemin d'accès à l'aide du symbole `#`. Enregistrez le fichier après avoir effectué cette modification.
 
 </Steps>
 
-Après avoir activé l'enregistrement de la somme de contrôle de configuration et généré le hachage de l'image d'accueil, exécutez les commandes suivantes pour enregistrer la somme de contrôle de configuration et signer le binaire EFI de Limine :
+Après avoir activé l'enregistrement de la somme de contrôle de configuration et généré le hachage de l'image de démarrage, exécutez les commandes suivantes pour enregistrer la somme de contrôle de configuration et signer le fichier binaire EFI de Limine :
 
 ```sh
 # Utilisez limine-enroll-config pour enregistrer la somme de contrôle de configuration et signer le binaire EFI de Limine
@@ -234,6 +256,9 @@ Après avoir activé l'enregistrement de la somme de contrôle de configuration 
 sudo limine-enroll-config
 sudo limine-update
 ```
+
+Maintenant que tous les fichiers sont signés. **Redémarrez votre système et allez dans vos paramètres UEFI pour activer le démarrage sécurisé.**
+
 </TabItem>
 <TabItem label='systemd-boot'>
 
@@ -271,20 +296,20 @@ Maintenant que tous les fichiers sont signés. **Redémarrez votre système et a
 :::caution[Cartes mères ASUS — Activation du démarrage sécurisé]
 Certaines cartes mères ASUS se comportent différemment de celles d'autres fabricants lors de l'activation du démarrage sécurisé :
 
-- **Utilisez `Windows UEFI Mode`, et non `Other OS` :**
-  Ce nom est trompeur : ce paramètre détermine simplement si le démarrage sécurisé est appliqué.
-  Régler `OS Type` sur `Other OS` **désactive activement** le démarrage sécurisé sur les cartes mères ASUS,
+- **Utilisez le `Mode UEFI Windows`, et non `Autre SE` :**
+  Ce nom est trompeur : ce paramètre détermine simplement si le démarrage sécurisé est activé.
+  Paramétrez le `Type de SE` (OS Type) sur `Autre SE` (Other OS) **désactive activement** le démarrage sécurisé sur les cartes mères ASUS,
   quels que soient les autres paramètres. `sbctl status` continuera d'afficher
   `Secure Boot: Disabled` même après un redémarrage.
 
-- **Il n'y a pas de bouton marche/arrêt distinct pour le démarrage sécurisé** sur certaines cartes mères ASUS.
-  Le démarrage sécurisé est activé implicitement en sélectionnant `Windows UEFI Mode`.
+- Certaines cartes mères ASUS **ne disposent pas d'un bouton dédié pour activer ou désactiver le démarrage sécurisé**.
+  Le démarrage sécurisé est activé implicitement en sélectionnant « Mode Windows UEFI ».
 
-Dans ce cas, la configuration correcte du BIOS ASUS pour activer le démarrage sécurisé est :
+Dans ce cas, la configuration correcte du BIOS ASUS pour activer le démarrage sécurisé est la suivante :
 ```
-Boot → Secure Boot
-  OS Type          → Windows UEFI Mode
-  Secure Boot Mode → Custom
+Démarrage → Démarrage sécurisé
+  Type de système d'exploitation  → Mode UEFI Windows
+  Secure Boot Mode                → Custom
 ```
 :::
 
@@ -297,26 +322,26 @@ Notez qu'il s'agit d'un processus unique, car la signature des fichiers avec l'o
 tous les nouveaux fichiers lors d'une mise à jour du noyau ou du gestionnaire de démarrage.
 :::
 
-CachyOS utilise `systemd-boot-update.service` fourni par systemd pour mettre à jour le gestionnaire de démarrage au redémarrage. Cela signifie que le hook pacman
-de `sbctl` ne signera **pas** les binaires EFI mis à jour. Pour contourner ce problème, nous pouvons signer le gestionnaire de démarrage directement
+CachyOS utilise `systemd-boot-update.service` fourni par systemd pour mettre à jour le gestionnaire de démarrage au redémarrage. Cela signifie que le pacman hook
+de `sbctl` ne signera **pas** les binaires EFI mis à jour. Pour contourner ce problème, nous pouvons signer le gestionnaire de démarrage directement.
 
 ```sh
 sudo sbctl sign -s -o /usr/lib/systemd/boot/efi/systemd-bootx64.efi.signed /usr/lib/systemd/boot/efi/systemd-bootx64.efi
 ```
 
 :::note
-Ignorez cette étape si vous utilisez la [configuration Easy Anti-Cheat](/fr/configuration/easy_anti_cheat). Dans ce cas, `systemd-boot-cachyos-signed`
+Ignorez cette étape si vous utilisez la [configuration d'Easy Anti-Cheat](/configuration/easy_anti_cheat). Dans cette configuration `systemd-boot-cachyos-signed`
 fournit un systemd-boot signé par CachyOS.
 :::
 </TabItem>
 <TabItem label='rEFInd'>
 
-rEFInd démarre les noyaux via le microprogramme, le microprogramme vérifie donc les signatures de rEFInd et de chaque
-noyau. Ces étapes concernent les installations où la partition système EFI est montée sur `/boot`, ce qui correspond à la façon dont
-l'installateur de CachyOS configure rEFInd. `bootctl --print-esp-path` doit afficher `/boot`.
+rEFInd lance les noyaux via le microprogramme, ce dernier vérifie donc les signatures de rEFInd et de chaque noyau.
+Ces étapes s'appliquent aux installations dont la partition système EFI est montée sur `/boot`, ce qui correspond à la
+manière dont le programme d'installation de CachyOS configure rEFInd. `bootctl --print-esp-path` doit afficher `/boot`.
 
-Signez rEFInd et vos noyaux. La commande `find` ignore le noyau pour
-[Easy Anti-Cheat](/fr/configuration/easy_anti_cheat), qui est déjà signé par CachyOS :
+Pour signer rEFInd et vos noyaux. La commande `find` ignore le noyau pour
+[Easy Anti-Cheat](/configuration/easy_anti_cheat), qui est déjà signé par CachyOS :
 
 ```bash
 sudo sbctl sign -s /boot/EFI/refind/refind_x64.efi
@@ -326,10 +351,10 @@ sudo sbctl verify
 
 `sbctl verify` doit indiquer que rEFInd et chacun de vos noyaux sont signés. Si vous utilisez Easy Anti-Cheat, il indique également
 `vmlinuz-linux-cachyos-eac` et `EFI/cachyos-eac/systemd-bootx64.efi` comme non signés. C'est normal, ils sont
-signés par CachyOS. **Ne les signez pas**, sinon EAC ne les acceptera plus. Ensuite, **redémarrez dans vos paramètres UEFI
+signés par CachyOS. **Ne les signez pas**, sinon EAC ne les acceptera plus. Ensuite, **redémarrez en accédant à vos paramètres UEFI
 et activez le démarrage sécurisé.** Sur les cartes mères ASUS, consultez les notes dans l'onglet systemd-boot.
 
-L'option `-s` enregistre les fichiers dans la base de données de `sbctl`, et son hook pacman signe à nouveau les noyaux après les mises à jour.
+L'argument `-s` enregistre les fichiers dans la base de données de `sbctl`, et son pacman hook signe à nouveau les noyaux après les mises à jour.
 pacman ne met pas à jour rEFInd sur la partition système EFI. Si vous exécutez `refind-install` vous-même, signez-le à nouveau
 ensuite :
 
@@ -369,7 +394,7 @@ Pour utiliser `fwupd` avec le démarrage sécurisé activé, signez l'exécutabl
 sudo sbctl sign -s -o /usr/lib/fwupd/efi/fwupdx64.efi.signed /usr/lib/fwupd/efi/fwupdx64.efi
 ```
 
-Et ajoutez ce qui suit à `/etc/fwupd/fwupd.conf` :
+Et ajoutez ce qui suit dans `/etc/fwupd/fwupd.conf` :
 
 ```sh
 [uefi_capsule]
