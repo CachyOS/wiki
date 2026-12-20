@@ -18,7 +18,7 @@ sidebar:
 * **pacman** スクリプトレットおよびフックに[ネットワーク分離機能](https://github.com/CachyOS/pacman/commit/4056cd687f6379e61e7decb9b66e9b57cb3949a9)を追加
 * **インストーラー**
   * デスクトップ環境の選択画面に CachyOS Hyprland Noctalia とプレビュー動画を追加
-  * 標準アプリから `paru` を削除 (かわりに GUI や CLI を問わず [Shelly](https://wiki.cachyos.org/configuration/post_install_setup/#updating-the-system) の使用をおすすめします)
+  * 標準インストールから `paru` を削除
   * MangoWM 用のディスプレイマネージャーとして SDDM を追加
   * GNOME システムモニターを Resources に置き換え
   * オーディオパッケージグループに `realtime-privileges` を追加
@@ -60,7 +60,7 @@ sidebar:
 **新機能**
 
 * **インストーラー**
-  * GUI パッケージマネージャーを Octopi から Shelly に変更
+  * 標準の GUI パッケージマネージャーとしての Octopi の採用を終了
   * インストール直後に初期状態への復元ポイントとなるスナップショットを作成し、恒久的に保存されるように
   * GRUB の `os-prober` をデフォルトで有効化
   * デスクトップ環境の MangoWM にドットファイルつきで対応

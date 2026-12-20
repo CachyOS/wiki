@@ -17,7 +17,7 @@ sidebar:
 * **pacman:** Added [network isolation for scriptlets and hooks](https://github.com/CachyOS/pacman/commit/4056cd687f6379e61e7decb9b66e9b57cb3949a9)
 * **Installer:**
   * Added CachyOS Hyprland Noctalia desktop option and preview video
-  * Removed `paru` from the installation; users are recommended to use [Shelly](https://wiki.cachyos.org/configuration/post_install_setup/#updating-the-system), either through its GUI or CLI, as an alternative
+  * Removed `paru` from the default installation
   * Added SDDM as the display manager for MangoWM
   * Replaced GNOME System Monitor with Resources
   * Added `realtime-privileges` to the audio package group
@@ -59,7 +59,7 @@ sidebar:
 **Features:**
 
 * **Installer:**
-  * Shelly now replaced Octopi as the GUI package manager
+  * Octopi is no longer the default graphical package manager
   * A clean snapshot is now created immediately after installation and retained permanently, providing a baseline restore point
   * GRUB `os-prober` is now enabled by default
   * Added MangoWM as Desktop Option with dotfiles

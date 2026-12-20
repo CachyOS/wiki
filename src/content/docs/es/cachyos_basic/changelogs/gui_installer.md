@@ -18,7 +18,7 @@ sidebar:
 * **pacman:** Añadido [aislamiento de red para scriptlets y hooks](https://github.com/CachyOS/pacman/commit/4056cd687f6379e61e7decb9b66e9b57cb3949a9)
 * **Instalador:**
   * Añadida la opción de escritorio CachyOS Hyprland Noctalia y su vídeo de vista previa
-  * Eliminado `paru` de la instalación; se recomienda a los usuarios utilizar [Shelly](https://wiki.cachyos.org/configuration/post_install_setup/#updating-the-system), ya sea mediante su interfaz gráfica o CLI, como alternativa
+  * Se eliminó `paru` de la instalación predeterminada
   * Añadido SDDM como gestor de pantalla para MangoWM
   * Reemplazado GNOME System Monitor por Resources
   * Añadido `realtime-privileges` al grupo de paquetes de audio
@@ -60,7 +60,7 @@ sidebar:
 **Características:**
 
 * **Instalador:**
-  * Shelly ha reemplazado a Octopi como gestor de paquetes con interfaz gráfica
+  * Octopi dejó de ser el gestor gráfico de paquetes predeterminado
   * Ahora se crea una instantánea limpia inmediatamente después de la instalación y se conserva de forma permanente, proporcionando un punto de restauración base
   * `os-prober` de GRUB ahora está habilitado por defecto
   * Añadido MangoWM como opción de escritorio con dotfiles

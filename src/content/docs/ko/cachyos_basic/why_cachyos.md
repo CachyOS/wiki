@@ -56,7 +56,7 @@ CachyOS는 시스템 관리를 단순화하고 사용 경험을 향상하기 위
 현재 CachyOS가 개발하고 유지 관리하는 애플리케이션 목록은 다음과 같습니다.
 
 -   **[CachyOS Hello](https://github.com/CachyOS/CachyOS-Welcome):** 조정 항목을 관리하고, 수정 사항을 적용하며, 패키지를 설치할 수 있는 환영 애플리케이션입니다.
--   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller):** 애플리케이션을 쉽게 설치할 수 있는 그래픽 사용자 인터페이스(GUI)입니다.
+-   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller):** 패키지 설치와 제거, 시스템 업데이트, AUR 빌드 스크립트 검토, Flatpak 및 AppImage 관리를 지원합니다.
 -   **[CachyOS Kernel Manager](https://github.com/CachyOS/kernel-manager):** 저장소에서 커널을 쉽게 설치하고, 직접 커널을 구성하며, `sched-ext` 프레임워크를 관리할 수 있습니다.
 -   **[cachyos-rate-mirrors](https://github.com/CachyOS/rate-mirrors):** `pacman`에서 최적의 다운로드 속도를 얻을 수 있도록 Arch 및 CachyOS 미러의 순위를 자동으로 매깁니다.
 -   **[systemd-boot-manager](https://github.com/CachyOS/systemd-boot-manager):** `/etc/sdboot-manage.conf`를 통해 쉽게 설정할 수 있는 `systemd-boot`용 새 부트 항목을 자동으로 생성합니다.

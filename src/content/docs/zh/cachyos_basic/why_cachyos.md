@@ -57,7 +57,7 @@ CachyOS 开发和维护自己的应用程序套件，以简化系统管理并增
 CachyOS 目前开发和维护的应用程序列表：
 
 -   **[CachyOS Hello](https://github.com/CachyOS/CachyOS-Welcome)：** 一个欢迎应用程序，用于控制微调设置、应用修复和安装软件包。
--   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller)：** 一个图形用户界面（GUI），用于轻松安装应用程序。
+-   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller)：** 安装和移除软件包、更新系统、审查 AUR 构建脚本，以及管理 Flatpak 和 AppImage 应用。
 -   **[CachyOS Kernel Manager](https://github.com/CachyOS/kernel-manager)：** 轻松从仓库安装内核、配置自己的内核并管理 `sched-ext` 框架。
 -   **[cachyos-rate-mirrors](https://github.com/CachyOS/rate-mirrors)：** 自动对 Arch 和 CachyOS 镜像进行排名，以通过 `pacman` 获得最佳下载速度。
 -   **[systemd-boot-manager](https://github.com/CachyOS/systemd-boot-manager)：** 自动为 `systemd-boot` 生成新的引导条目，可以通过 `/etc/sdboot-manage.conf` 轻松配置。

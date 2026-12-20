@@ -56,7 +56,7 @@ CachyOS entwickelt und pflegt seine eigene Suite von Anwendungen, um die Systemv
 Liste der Anwendungen, die CachyOS derzeit entwickelt und pflegt:
 
 -   **[CachyOS Hello](https://github.com/CachyOS/CachyOS-Welcome):** Eine Willkommensanwendung zur Steuerung von Tweaks, zum Anwenden von Korrekturen und zur Installation von Paketen.
--   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller):** Eine grafische Benutzeroberfläche (GUI) für die einfache Installation von Anwendungen.
+-   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller):** Installiere und entferne Pakete, aktualisiere dein System, prüfe AUR-Bauanleitungen und verwalte Flatpaks und AppImages.
 -   **[CachyOS Kernel Manager](https://github.com/CachyOS/kernel-manager):** Installiere einfach Kernel aus dem Repository, konfiguriere deine eigenen und verwalte das `sched-ext`-Framework.
 -   **[cachyos-rate-mirrors](https://github.com/CachyOS/rate-mirrors):** Ordnet Arch- und CachyOS-Mirrors automatisch nach Rang, um mit `pacman` optimale Download-Geschwindigkeiten zu erzielen.
 -   **[systemd-boot-manager](https://github.com/CachyOS/systemd-boot-manager):** Erstellt automatisch neue Boot-Einträge für `systemd-boot`, die einfach über `/etc/sdboot-manage.conf` konfiguriert werden können.

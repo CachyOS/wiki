@@ -18,7 +18,7 @@ ai_translated: true
 * **pacman:** [스크립틀릿 및 훅에 대한 네트워크 격리](https://github.com/CachyOS/pacman/commit/4056cd687f6379e61e7decb9b66e9b57cb3949a9)를 추가했습니다.
 * **Installer:**
   * CachyOS Hyprland Noctalia 데스크톱 옵션과 미리보기 동영상을 추가했습니다.
-  * 설치에서 `paru`를 제거했습니다. 대안으로 GUI 또는 CLI를 통해 [Shelly](https://wiki.cachyos.org/configuration/post_install_setup/#updating-the-system)를 사용하시는 것을 권장합니다.
+  * 기본 설치에서 `paru`를 제외했습니다.
   * MangoWM의 디스플레이 매니저로 SDDM을 추가했습니다.
   * GNOME 시스템 모니터를 Resources로 교체했습니다.
   * audio 패키지 그룹에 `realtime-privileges`를 추가했습니다.
@@ -60,7 +60,7 @@ ai_translated: true
 **기능:**
 
 * **Installer:**
-  * 이제 GUI 패키지 관리자로 Octopi 대신 Shelly가 사용됩니다.
+  * Octopi는 더 이상 기본 그래픽 패키지 관리자가 아닙니다.
   * 설치 직후 깨끗한 스냅샷을 생성하고 영구 보관하여 기준 복원 지점을 제공합니다.
   * GRUB `os-prober`가 이제 기본으로 활성화됩니다.
   * dotfiles가 포함된 데스크톱 옵션으로 MangoWM을 추가했습니다.

@@ -18,7 +18,7 @@ ai_translated: true
 * **pacman:** 添加了[脚本和钩子的网络隔离](https://github.com/CachyOS/pacman/commit/4056cd687f6379e61e7decb9b66e9b57cb3949a9)
 * **安装程序：**
   * 添加了 CachyOS Hyprland Noctalia 桌面选项和预览视频
-  * 从安装中移除了 `paru`；建议使用 [Shelly](https://wiki.cachyos.org/zh/configuration/post_install_setup/#updating-the-system)（通过 GUI 或 CLI）作为替代
+  * 默认安装不再包含 `paru`
   * 为 MangoWM 添加了 SDDM 作为显示管理器
   * 将 GNOME System Monitor 替换为 Resources
   * 将 `realtime-privileges` 添加到音频包组
@@ -60,7 +60,7 @@ ai_translated: true
 **新特性：**
 
 * **安装程序：**
-  * Shelly 现已取代 Octopi 作为 GUI 包管理器
+  * Octopi 不再是默认的图形软件包管理器
   * 安装后立即创建干净的快照并永久保留，提供基线还原点
   * GRUB `os-prober` 现在默认启用
   * 添加了带有 dotfiles 的 MangoWM 作为桌面选项

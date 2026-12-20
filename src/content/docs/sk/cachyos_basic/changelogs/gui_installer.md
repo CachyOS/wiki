@@ -18,7 +18,7 @@ ai_translated: true
 * **pacman:** Pridaná [sieťová izolácia pre skriptlety a hooky](https://github.com/CachyOS/pacman/commit/4056cd687f6379e61e7decb9b66e9b57cb3949a9)
 * **Inštalátor:**
   * Pridaná možnosť pracovného prostredia CachyOS Hyprland Noctalia a ukážkové video
-  * Odstránený `paru` z inštalácie; ako alternatívu používateľom odporúčame používať [Shelly](https://wiki.cachyos.org/configuration/post_install_setup/#updating-the-system), či už cez jeho GUI alebo CLI
+  * Balík `paru` bol odstránený z predvolenej inštalácie
   * Pridaný SDDM ako správca obrazovky pre MangoWM
   * Nástroj GNOME System Monitor bol nahradený aplikáciou Resources
   * Do skupiny audio balíkov bol pridaný balík `realtime-privileges`
@@ -60,7 +60,7 @@ ai_translated: true
 **Funkcie:**
 
 * **Inštalátor:**
-  * Shelly teraz nahradil Octopi ako grafický správca balíkov
+  * Octopi už nie je predvoleným grafickým správcom balíkov
   * Ihneď po inštalácii sa teraz vytvorí čistá snímka (snapshot) a natrvalo sa uchová, čím poskytuje základný bod obnovenia
   * GRUB `os-prober` je teraz predvolene povolený
   * Pridané MangoWM ako možnosť pracovného prostredia vrátane dotfiles
