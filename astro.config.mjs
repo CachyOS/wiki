@@ -3,11 +3,10 @@ import starlight from '@astrojs/starlight';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import starlightKbd from 'starlight-kbd';
-import lunaria from '@lunariajs/starlight';
-import lunariaConfig from './lunaria.config.json';
+import lunariaConfig from './lunaria.config.mjs';
 
 const locales = {
-  root: lunariaConfig.defaultLocale,
+  root: lunariaConfig.sourceLocale,
   ...lunariaConfig.locales.reduce((acc, locale) => {
     // @ts-expect-error Can't add types for accumulator
     acc[locale.lang] = {
@@ -27,11 +26,6 @@ const plugins = [
 ];
 if (import.meta.env.PROD) {
   routeMiddleware.push('./src/middleware/outdated.ts');
-  plugins.push(
-    lunaria({
-      route: '/localization',
-    })
-  );
 }
 
 const site = 'https://wiki.cachyos.org/';
