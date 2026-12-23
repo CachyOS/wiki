@@ -18,7 +18,7 @@ ai_translated: true
 * **pacman:** [스크립틀릿 및 훅에 대한 네트워크 격리](https://github.com/CachyOS/pacman/commit/4056cd687f6379e61e7decb9b66e9b57cb3949a9)를 추가했습니다.
 * **Installer:**
   * CachyOS Hyprland Noctalia 데스크톱 옵션과 미리보기 동영상을 추가했습니다.
-  * 설치에서 `paru`를 제거했습니다. 대안으로 GUI 또는 CLI를 통해 [Shelly](https://wiki.cachyos.org/configuration/post_install_setup/#updating-the-system)를 사용하시는 것을 권장합니다.
+  * 기본 설치에서 `paru`를 제외했습니다.
   * MangoWM의 디스플레이 매니저로 SDDM을 추가했습니다.
   * GNOME 시스템 모니터를 Resources로 교체했습니다.
   * audio 패키지 그룹에 `realtime-privileges`를 추가했습니다.
@@ -60,7 +60,7 @@ ai_translated: true
 **기능:**
 
 * **Installer:**
-  * 이제 GUI 패키지 관리자로 Octopi 대신 Shelly가 사용됩니다.
+  * Octopi는 더 이상 기본 그래픽 패키지 관리자가 아닙니다.
   * 설치 직후 깨끗한 스냅샷을 생성하고 영구 보관하여 기준 복원 지점을 제공합니다.
   * GRUB `os-prober`가 이제 기본으로 활성화됩니다.
   * dotfiles가 포함된 데스크톱 옵션으로 MangoWM을 추가했습니다.
@@ -308,7 +308,7 @@ ai_translated: true
 - **ISO**: ISO 부팅 중 시스템의 NVIDIA GPU를 식별하고 적절한 모듈(예: nvidia-open, nvidia)을 로드하는 자동 감지를 추가하여 10xx 시리즈 및 이전 GPU 지원을 개선했습니다.
 - **Plymouth**: 새 Plymouth 애니메이션을 추가했습니다.
   - 이 작업을 해준 Eren([https://github.com/erenyldz89](https://github.com/erenyldz89))에게 감사드립니다!
-- **Browser**: Cachy-Browser는 deprecated되었습니다. 이제 기본 사전 설치 브라우저로 Firefox를 제공합니다. Firefox와 그 포크로 프로필을 이전하는 가이드는 여기에서 확인할 수 있습니다: [https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
+- **Browser**: Cachy-Browser는 deprecated되었습니다. 이제 기본 사전 설치 브라우저로 Firefox를 제공합니다. Firefox와 그 포크로 프로필을 이전하는 가이드는 여기에서 확인할 수 있습니다: [https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
 - **netinstall**: KDE 설치에 kcalc, filelight, plymouth-kcm, kio-admin을 추가했습니다.
 - **mkinitcpio**: fallback initramfs를 기본으로 비활성화했습니다. 상당한 공간을 절약할 수 있습니다.
 - **Mirrors**: 방글라데시에 새 10 Gbps 미러를 추가했습니다. 호스팅해준 Limda에게 감사드립니다!

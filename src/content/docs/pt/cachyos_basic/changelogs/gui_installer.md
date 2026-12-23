@@ -17,7 +17,7 @@ sidebar:
 * **pacman:** Adicionado [isolamento de rede para scriptlets e hooks](https://github.com/CachyOS/pacman/commit/4056cd687f6379e61e7decb9b66e9b57cb3949a9)
 * **Instalador:**
   * Adicionada a opção de ambiente de trabalho CachyOS Hyprland Noctalia e vídeo de pré-visualização
-  * Removido o `paru` da instalação; recomenda-se aos utilizadores a utilização do [Shelly](https://wiki.cachyos.org/configuration/post_install_setup/#updating-the-system), através da respetiva GUI ou CLI, como alternativa
+  * Remoção do `paru` da instalação predefinida
   * Adicionado o SDDM como gestor de sessão para o MangoWM
   * Substituído o Monitor de Sistema do GNOME pelo Resources
   * Adicionado `realtime-privileges` ao grupo de pacotes de áudio
@@ -59,7 +59,7 @@ sidebar:
 **Funcionalidades:**
 
 * **Instalador:**
-  * O Shelly substituiu o Octopi como gestor de pacotes gráfico (GUI)
+  * O Octopi deixou de ser o gestor gráfico de pacotes predefinido
   * É agora criado um snapshot limpo imediatamente após a instalação e mantido de forma permanente, fornecendo um ponto de restauro inicial
   * O `os-prober` do GRUB está agora ativado por predefinição
   * Adicionado o MangoWM como opção de ambiente de trabalho com dotfiles
@@ -316,7 +316,7 @@ sidebar:
 - **ISO**: Adicionada deteção automática durante o arranque da ISO para identificar a GPU NVIDIA do sistema e carregar o módulo apropriado (ex: nvidia-open, nvidia), oferecendo melhor suporte para a série 10xx e anteriores.
 - **Plymouth**: Adicionada uma nova animação Plymouth.
   - Agradecimentos ao Eren ([https://github.com/erenyldz89](https://github.com/erenyldz89)) pelo trabalho neste componente!
-- **Navegador**: O Cachy-Browser foi descontinuado. Agora fornecemos o Firefox como o navegador predefinido pré-instalado. Um guia para migrar perfis para o Firefox (e derivados) pode ser encontrado aqui: [https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
+- **Navegador**: O Cachy-Browser foi descontinuado. Agora fornecemos o Firefox como o navegador predefinido pré-instalado. Um guia para migrar perfis para o Firefox (e derivados) pode ser encontrado aqui: [https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
 - **netinstall**: Adicionados kcalc, filelight, plymouth-kcm e kio-admin à instalação KDE.
 - **mkinitcpio**: Desativado o initramfs de fallback por predefinição. Isto irá poupar uma quantidade significativa de espaço.
 - **Mirrors**: Adicionado um novo mirror de 10 Gbps no Bangladesh. Agradecimentos ao Limda por alojar este mirror!

@@ -18,7 +18,7 @@ ai_translated: true
 * **pacman:** Dodano [izolację sieciową dla skryptów pakietów i hooków](https://github.com/CachyOS/pacman/commit/4056cd687f6379e61e7decb9b66e9b57cb3949a9)
 * **Instalator:**
   * Dodano opcję środowiska CachyOS Hyprland Noctalia oraz wideo podglądowe
-  * Usunięto `paru` z instalacji; jako alternatywę zaleca się korzystanie z [Shelly](https://wiki.cachyos.org/configuration/post_install_setup/#updating-the-system), zarówno przez GUI, jak i CLI
+  * Usunięto `paru` z domyślnej instalacji
   * Dodano SDDM jako menedżer wyświetlania dla MangoWM
   * Zastąpiono Monitor systemu GNOME aplikacją Resources
   * Dodano `realtime-privileges` do grupy pakietów audio
@@ -60,7 +60,7 @@ ai_translated: true
 **Funkcje:**
 
 * **Instalator:**
-  * Shelly zastąpiło Octopi jako graficzny menedżer pakietów
+  * Octopi nie jest już domyślnym graficznym menedżerem pakietów
   * Zaraz po instalacji tworzona jest teraz czysta migawka, która jest zachowywana na stałe, zapewniając bazowy punkt przywracania
   * Opcja `os-prober` w GRUB jest teraz domyślnie włączona
   * Dodano MangoWM jako opcję środowiska graficznego wraz z plikami dotfiles
@@ -308,7 +308,7 @@ ai_translated: true
 - **ISO**: Dodano automatyczne wykrywanie podczas uruchamiania ISO w celu zidentyfikowania karty GPU NVIDIA w systemie i załadowania odpowiedniego modułu (np. nvidia-open, nvidia), zapewniając lepsze wsparcie dla serii 10xx i starszych.
 - **Plymouth**: Dodano nową animację Plymouth.
   - Podziękowania dla Erena ([https://github.com/erenyldz89](https://github.com/erenyldz89)) za pracę nad tym elementem!
-- **Przeglądarka**: Cachy-Browser został wycofany. Teraz jako domyślną preinstalowaną przeglądarkę dostarczamy Firefoksa. Poradnik dotyczący migracji profili do Firefoksa (i jego forków) znajdziesz tutaj: [https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
+- **Przeglądarka**: Cachy-Browser został wycofany. Teraz jako domyślną preinstalowaną przeglądarkę dostarczamy Firefoksa. Poradnik dotyczący migracji profili do Firefoksa (i jego forków) znajdziesz tutaj: [https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
 - **netinstall**: Dodano kcalc, filelight, plymouth-kcm oraz kio-admin do instalacji KDE.
 - **mkinitcpio**: Domyślnie wyłączono zapasowy obraz initramfs (fallback). Pozwoli to zaoszczędzić sporo miejsca.
 - **Serwery lustrzane**: Dodano nowy serwer lustrzany 10 Gbps w Bangladeszu. Podziękowania dla Limdy za jego hostowanie!

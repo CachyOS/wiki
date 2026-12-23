@@ -29,7 +29,7 @@ CachyOS ships kernels with the latest CPU scheduler optimizations to ensure a sm
 * **EEVDF (The default Linux kernel scheduler):** While excellent for general throughput, the CachyOS kernel includes custom **[EEVDF tunables](https://github.com/CachyOS/linux/blob/6.15/cachy/kernel/sched/fair.c#L79-81)** to improve desktop responsiveness.
 
 * **[BORE](https://github.com/firelzrd/bore-scheduler) (Burst-Oriented Response Enhancer):** For users who need maximum interactivity, our kernels support the BORE scheduler, a patch set that enhances EEVDF to deliver a more fluid experience during intensive workloads.
-  * Available on the `linux-cachyos-bore` kernel variant.
+  * ONLY available on the `linux-cachyos-bore` and `linux-cachyos-rt-bore` kernel variants.
 
 For more information about the kernels offered by CachyOS and the sched-ext framework, see the **[Kernel](/features/kernel)** and **[sched-ext](/configuration/sched-ext)** documentation.
 
@@ -56,7 +56,7 @@ CachyOS develops and maintains its own suite of applications to simplify system 
 List of applications that CachyOS currently develops and maintains:
 
 -   **[CachyOS Hello](https://github.com/CachyOS/CachyOS-Welcome):** A welcome application for controlling tweaks, applying fixes, and installing packages.
--   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller):** A graphical user interface (GUI) for easy installation of applications.
+-   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller):** Install and remove packages, update the system, review AUR builds and manage Flatpaks and AppImages.
 -   **[CachyOS Kernel Manager](https://github.com/CachyOS/kernel-manager):** Easily install kernels from the repository, configure your own, and manage the `sched-ext` framework.
 -   **[cachyos-rate-mirrors](https://github.com/CachyOS/rate-mirrors):** Automatically ranks Arch and CachyOS mirrors for optimal download speeds with `pacman`.
 -   **[systemd-boot-manager](https://github.com/CachyOS/systemd-boot-manager):** Automatically generates new boot entries for `systemd-boot`, which can be easily configured via `/etc/sdboot-manage.conf`.

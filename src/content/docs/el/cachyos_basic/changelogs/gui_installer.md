@@ -18,7 +18,7 @@ ai_translated: true
 * **pacman:** Προσθήκη [απομόνωσης δικτύου για scriptlets και hooks](https://github.com/CachyOS/pacman/commit/4056cd687f6379e61e7decb9b66e9b57cb3949a9).
 * **Πρόγραμμα εγκατάστασης:**
   * Προσθήκη της επιλογής επιφάνειας εργασίας CachyOS Hyprland Noctalia και του αντίστοιχου βίντεο προεπισκόπησης.
-  * Αφαίρεση του `paru` από την εγκατάσταση· συνιστάται στους χρήστες να χρησιμοποιούν το [Shelly](https://wiki.cachyos.org/configuration/post_install_setup/#updating-the-system), είτε μέσω του γραφικού περιβάλλοντος (GUI) είτε μέσω της γραμμής εντολών (CLI), ως εναλλακτική λύση.
+  * Αφαίρεση του `paru` από την προεπιλεγμένη εγκατάσταση.
   * Προσθήκη του SDDM ως διαχειριστή οθόνης (display manager) για το MangoWM.
   * Αντικατάσταση της Παρακολούθησης συστήματος του GNOME (GNOME System Monitor) με το Resources.
   * Προσθήκη του `realtime-privileges` στην ομάδα πακέτων ήχου.
@@ -60,7 +60,7 @@ ai_translated: true
 **Λειτουργίες:**
 
 * **Πρόγραμμα εγκατάστασης:**
-  * Το Shelly αντικατέστησε πλέον το Octopi ως διαχειριστής πακέτων GUI.
+  * Το Octopi δεν είναι πλέον ο προεπιλεγμένος γραφικός διαχειριστής πακέτων.
   * Ένα «καθαρό» στιγμιότυπο δημιουργείται πλέον αμέσως μετά την εγκατάσταση και διατηρείται μόνιμα, παρέχοντας ένα βασικό σημείο επαναφοράς.
   * Το `os-prober` του GRUB είναι πλέον ενεργοποιημένο από προεπιλογή.
   * Προσθήκη του MangoWM ως επιλογής επιφάνειας εργασίας με τα αντίστοιχα dotfile.
@@ -307,7 +307,7 @@ ai_translated: true
 - **ISO:** Προσθήκη αυτόματου εντοπισμού κατά την εκκίνηση του ISO για την αναγνώριση της κάρτας γραφικών NVIDIA του συστήματος και τη φόρτωση του κατάλληλου αρθρώματος (π.χ. nvidia-open, nvidia), παρέχοντας καλύτερη υποστήριξη για τη σειρά 10xx και παλαιότερες.
 - **Plymouth:** Προσθήκη νέου εφέ κίνησης στο Plymouth.
   - Ευχαριστούμε τον Eren ([https://github.com/erenyldz89](https://github.com/erenyldz89)) για την εργασία του πάνω σε αυτό!
-- **Πρόγραμμα περιήγησης:** Το Cachy-Browser έχει καταργηθεί. Πλέον παρέχουμε το Firefox ως το προεπιλεγμένο, προεγκατεστημένο πρόγραμμα περιήγησης. Ένας οδηγός για τη μεταφορά των προφίλ στο Firefox (και στα παράγωγά του) βρίσκεται εδώ: [https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox).
+- **Πρόγραμμα περιήγησης:** Το Cachy-Browser έχει καταργηθεί. Πλέον παρέχουμε το Firefox ως το προεπιλεγμένο, προεγκατεστημένο πρόγραμμα περιήγησης. Ένας οδηγός για τη μεταφορά των προφίλ στο Firefox (και στα παράγωγά του) βρίσκεται εδώ: [https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox).
 - **Netinstall:** Προσθήκη των kcalc, filelight, plymouth-kcm και kio-admin στην εγκατάσταση του KDE.
 - **mkinitcpio:** Απενεργοποίηση του εφεδρικού initramfs από προεπιλογή. Αυτό εξοικονομεί σημαντικό αποθηκευτικό χώρο.
 - **Είδωλα διακομιστών:** Προσθήκη νέου ειδώλου 10 Gbps στο Μπαγκλαντές. Ευχαριστούμε τη Limda για τη φιλοξενία!

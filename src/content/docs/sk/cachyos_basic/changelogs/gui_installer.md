@@ -18,7 +18,7 @@ ai_translated: true
 * **pacman:** Pridaná [sieťová izolácia pre skriptlety a hooky](https://github.com/CachyOS/pacman/commit/4056cd687f6379e61e7decb9b66e9b57cb3949a9)
 * **Inštalátor:**
   * Pridaná možnosť pracovného prostredia CachyOS Hyprland Noctalia a ukážkové video
-  * Odstránený `paru` z inštalácie; ako alternatívu používateľom odporúčame používať [Shelly](https://wiki.cachyos.org/configuration/post_install_setup/#updating-the-system), či už cez jeho GUI alebo CLI
+  * Balík `paru` bol odstránený z predvolenej inštalácie
   * Pridaný SDDM ako správca obrazovky pre MangoWM
   * Nástroj GNOME System Monitor bol nahradený aplikáciou Resources
   * Do skupiny audio balíkov bol pridaný balík `realtime-privileges`
@@ -60,7 +60,7 @@ ai_translated: true
 **Funkcie:**
 
 * **Inštalátor:**
-  * Shelly teraz nahradil Octopi ako grafický správca balíkov
+  * Octopi už nie je predvoleným grafickým správcom balíkov
   * Ihneď po inštalácii sa teraz vytvorí čistá snímka (snapshot) a natrvalo sa uchová, čím poskytuje základný bod obnovenia
   * GRUB `os-prober` je teraz predvolene povolený
   * Pridané MangoWM ako možnosť pracovného prostredia vrátane dotfiles
@@ -308,7 +308,7 @@ ai_translated: true
 - **ISO**: Pridaná automatická detekcia počas spúšťania ISO na identifikáciu NVIDIA GPU v systéme a načítanie príslušného modulu (napr. nvidia-open, nvidia), čo poskytuje lepšiu podporu pre sériu 10xx a staršie.
 - **Plymouth**: Pridaná nová animácia Plymouth.
   - Ďakujeme Erenovi ([https://github.com/erenyldz89](https://github.com/erenyldz89)) za prácu na tejto novinke!
-- **Prehliadač**: Cachy-Browser bol označený za zastaraný. Ako predvolený predinštalovaný prehliadač teraz poskytujeme Firefox. Návod na migráciu profilov do Firefoxu (a jeho forkov) nájdete tu: [https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
+- **Prehliadač**: Cachy-Browser bol označený za zastaraný. Ako predvolený predinštalovaný prehliadač teraz poskytujeme Firefox. Návod na migráciu profilov do Firefoxu (a jeho forkov) nájdete tu: [https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
 - **netinstall**: Pridané balíky kcalc, filelight, plymouth-kcm a kio-admin do inštalácie KDE.
 - **mkinitcpio**: Predvolene zakázaný záložný initramfs (fallback). Tým sa ušetrí značné množstvo miesta.
 - **Zrkadlá**: Pridané nové 10 Gbps zrkadlo v Bangladéši. Ďakujeme Limde za jeho hosťovanie!

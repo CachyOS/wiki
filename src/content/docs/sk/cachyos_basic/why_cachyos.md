@@ -57,7 +57,7 @@ CachyOS vyvíja a udržiava vlastnú sadu aplikácií na zjednodušenie správy 
 Zoznam aplikácií, ktoré CachyOS v súčasnosti vyvíja a udržiava:
 
 -   **[CachyOS Hello](https://github.com/CachyOS/CachyOS-Welcome):** Uvítacia aplikácia na správu vylepšení, aplikovanie opráv a inštaláciu balíkov.
--   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller):** Grafické používateľské rozhranie (GUI) na jednoduchú inštaláciu aplikácií.
+-   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller):** Inštalujte a odstraňujte balíky, aktualizujte systém, kontrolujte skripty na zostavenie balíkov z AUR a spravujte aplikácie vo formátoch Flatpak a AppImage.
 -   **[CachyOS Kernel Manager](https://github.com/CachyOS/kernel-manager):** Jednoducho inštalujte jadrá z repozitára, konfigurujte si vlastné a spravujte rámec `sched-ext`.
 -   **[cachyos-rate-mirrors](https://github.com/CachyOS/rate-mirrors):** Automaticky zoraďuje zrkadlá Arch Linuxu a CachyOS pre optimálne rýchlosti sťahovania pomocou `pacman`.
 -   **[systemd-boot-manager](https://github.com/CachyOS/systemd-boot-manager):** Automaticky generuje nové záznamy zavádzania pre `systemd-boot`, ktoré možno jednoducho konfigurovať prostredníctvom `/etc/sdboot-manage.conf`.
