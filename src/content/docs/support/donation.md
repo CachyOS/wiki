@@ -14,16 +14,16 @@ Here a list of the current costs per months:
 - Mailserver/mirror 17 €
 - Forum Server (Netcup VPS) 7 Euro
 
-### [Patreon](<https://www.patreon.com/CachyOS>)
+## [Patreon](<https://www.patreon.com/CachyOS>)
 
-### Ethereum
+## Ethereum
 
-0xc2dc77327F78A7B85Db3941Eb49e74F41E961649
+`0xc2dc77327F78A7B85Db3941Eb49e74F41E961649`
 
-### BitCoin
+## BitCoin
 
-bc1qmwglfchlc335du6pcu6w64cexu7cck0mzhyw42
+`bc1qmwglfchlc335du6pcu6w64cexu7cck0mzhyw42`
 
-### LiteCoin
+## LiteCoin
 
-LgGTwcEBcXqMgNT6XyyNWABMb7dZVtVg9w
+`LgGTwcEBcXqMgNT6XyyNWABMb7dZVtVg9w`

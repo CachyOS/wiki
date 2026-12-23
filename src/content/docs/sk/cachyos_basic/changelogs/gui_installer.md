@@ -308,7 +308,7 @@ ai_translated: true
 - **ISO**: Pridaná automatická detekcia počas spúšťania ISO na identifikáciu NVIDIA GPU v systéme a načítanie príslušného modulu (napr. nvidia-open, nvidia), čo poskytuje lepšiu podporu pre sériu 10xx a staršie.
 - **Plymouth**: Pridaná nová animácia Plymouth.
   - Ďakujeme Erenovi ([https://github.com/erenyldz89](https://github.com/erenyldz89)) za prácu na tejto novinke!
-- **Prehliadač**: Cachy-Browser bol označený za zastaraný. Ako predvolený predinštalovaný prehliadač teraz poskytujeme Firefox. Návod na migráciu profilov do Firefoxu (a jeho forkov) nájdete tu: [https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
+- **Prehliadač**: Cachy-Browser bol označený za zastaraný. Ako predvolený predinštalovaný prehliadač teraz poskytujeme Firefox. Návod na migráciu profilov do Firefoxu (a jeho forkov) nájdete tu: [https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
 - **netinstall**: Pridané balíky kcalc, filelight, plymouth-kcm a kio-admin do inštalácie KDE.
 - **mkinitcpio**: Predvolene zakázaný záložný initramfs (fallback). Tým sa ušetrí značné množstvo miesta.
 - **Zrkadlá**: Pridané nové 10 Gbps zrkadlo v Bangladéši. Ďakujeme Limde za jeho hosťovanie!

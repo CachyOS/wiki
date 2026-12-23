@@ -308,7 +308,7 @@ ai_translated: true
 - **ISO:** 在 ISO 启动期间添加了自动检测，以识别系统的 NVIDIA GPU 并加载适当的模块（例如 nvidia-open、nvidia），为 10xx 系列及更早版本提供更好的支持。
 - **Plymouth:** 添加了新的 Plymouth 动画。
   - 感谢 Eren（[https://github.com/erenyldz89](https://github.com/erenyldz89)）的工作！
-- **浏览器：** Cachy-Browser 已弃用。我们现在提供 Firefox 作为默认预安装的浏览器。将配置文件迁移到 Firefox（及其分支）的指南可以在这里找到：[https://wiki.cachyos.org/zh/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/zh/support/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
+- **浏览器：** Cachy-Browser 已弃用。我们现在提供 Firefox 作为默认预安装的浏览器。将配置文件迁移到 Firefox（及其分支）的指南可以在这里找到：[https://wiki.cachyos.org/zh/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox](https://wiki.cachyos.org/zh/cachyos_basic/faq/#migrating-your-profile-from-cachy-browser-to-firefox)
 - **netinstall:** 在 KDE 安装中添加了 kcalc、filelight、plymouth-kcm 和 kio-admin。
 - **mkinitcpio:** 默认禁用了备用 initramfs。这将节省大量空间。
 - **镜像：** 在孟加拉国添加了新的 10 Gbps 镜像。感谢 Limda 托管！
