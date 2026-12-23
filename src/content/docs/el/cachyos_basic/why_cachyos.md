@@ -56,7 +56,7 @@ tableOfContents:
 Ακολουθεί μια λίστα με τις εφαρμογές που αναπτύσσει και συντηρεί επί του παρόντος η ομάδα του CachyOS:
 
 -   **[CachyOS Hello](https://github.com/CachyOS/CachyOS-Welcome):** Μια εφαρμογή καλωσορίσματος για έλεγχο ρυθμίσεων, εφαρμογή διορθώσεων και εγκατάσταση πακέτων.
--   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller):** Μια εφαρμογή με γραφικό περιβάλλον (GUI) για εύκολη εγκατάσταση εφαρμογών.
+-   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller):** Εγκαταστήστε και αφαιρέστε πακέτα, ενημερώστε το σύστημα, ελέγξτε τα αρχεία PKGBUILD του AUR και διαχειριστείτε εφαρμογές Flatpak και AppImage.
 -   **[CachyOS Kernel Manager](https://github.com/CachyOS/kernel-manager):** Εγκαταστήστε εύκολα πυρήνες από το αποθετήριο, διαμορφώστε τον δικό σας και διαχειριστείτε το πλαίσιο `sched-ext`.
 -   **[cachyos-rate-mirrors](https://github.com/CachyOS/rate-mirrors):** Βαθμολογεί αυτόματα τα είδωλα διακομιστών (mirrors) του Arch και του CachyOS για τις βέλτιστες ταχύτητες λήψης με το `pacman`.
 -   **[systemd-boot-manager](https://github.com/CachyOS/systemd-boot-manager):** Δημιουργεί αυτόματα νέες καταχωρήσεις εκκίνησης για το `systemd-boot`, τις οποίες μπορείτε εύκολα να ρυθμίσετε μέσω του `/etc/sdboot-manage.conf`.

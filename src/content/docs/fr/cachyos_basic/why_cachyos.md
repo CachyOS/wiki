@@ -20,7 +20,7 @@ Pour un aperçu plus détaillé de nos dépôts optimisés, consultez notre guid
 
 En plus de l'ensemble de patchs de base du noyau CachyOS qui ajuste divers paramètres du noyau pour améliorer la réactivité du bureau, CachyOS sélectionne soigneusement des ensembles de patchs qui n'ont pas encore été intégrés à la branche principale ou qui ne sont pas inclus dans la version stable du noyau.
 
-Par conséquent, ces patchs subissent des tests internes avant d'être mis à la disposition des utilisateurs afin de s'assurer que la stabilité n'est pas affectée. Pour une liste complète des patchs fournis par CachyOS, voir [Noyau](/features/kernel).
+Par conséquent, ces patchs subissent des tests internes avant d'être mis à la disposition des utilisateurs afin de s'assurer que la stabilité n'est pas affectée. Pour une liste complète des patchs fournis par CachyOS, voir [Noyau](/fr/features/kernel).
 
 ### Support d'Ordonnanceurs de Processeur Avancés
 
@@ -56,7 +56,7 @@ CachyOS développe et maintient sa propre suite d'applications pour simplifier l
 Liste des applications que CachyOS développe et maintient actuellement :
 
 -   **[CachyOS Hello](https://github.com/CachyOS/CachyOS-Welcome):** Une application d'accueil pour contrôler les ajustements, appliquer des correctifs et installer des paquets.
--   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller):** Une interface utilisateur graphique (GUI) pour une installation facile des applications.
+-   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller):** Installez et supprimez des paquets, mettez le système à jour, examinez les scripts de compilation de l’AUR et gérez les applications Flatpak et AppImage.
 -   **[CachyOS Kernel Manager](https://github.com/CachyOS/kernel-manager):** Installez facilement des noyaux depuis le dépôt, configurez les vôtres et gérez le framework `sched-ext`.
 -   **[cachyos-rate-mirrors](https://github.com/CachyOS/rate-mirrors):** Classe automatiquement les miroirs d'Arch et de CachyOS pour des vitesses de téléchargement optimales avec `pacman`.
 -   **[systemd-boot-manager](https://github.com/CachyOS/systemd-boot-manager):** Génère automatiquement de nouvelles entrées de démarrage pour `systemd-boot`, qui peuvent être facilement configurées via `/etc/sdboot-manage.conf`.

@@ -57,7 +57,7 @@ CachyOS разрабатывает и поддерживает собствен�
 Список приложений, которые CachyOS в настоящее время разрабатывает и поддерживает:
 
 -   **[CachyOS Hello](https://github.com/CachyOS/CachyOS-Welcome):** Приветственное приложение для управления настройками, применения исправлений и установки пакетов.
--   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller):** Графический пользовательский интерфейс (GUI) для простой установки приложений.
+-   **[CachyOS Package Installer](https://github.com/CachyOS/packageinstaller):** Устанавливайте и удаляйте пакеты, обновляйте систему, проверяйте сценарии сборки из AUR и управляйте приложениями Flatpak и AppImage.
 -   **[CachyOS Kernel Manager](https://github.com/CachyOS/kernel-manager):** Легко устанавливайте ядра из репозитория, настраивайте свои собственные и управляйте фреймворком `sched-ext`.
 -   **[cachyos-rate-mirrors](https://github.com/CachyOS/rate-mirrors):** Автоматически ранжирует зеркала Arch и CachyOS для оптимальной скорости загрузки с помощью `pacman`.
 -   **[systemd-boot-manager](https://github.com/CachyOS/systemd-boot-manager):** Автоматически генерирует новые загрузочные записи для `systemd-boot`, которые можно легко настроить через `/etc/sdboot-manage.conf`.

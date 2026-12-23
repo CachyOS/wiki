@@ -45,7 +45,7 @@ CachyOS のインストーラーでは、デスクトップ環境、パッケー
 
 - [デスクトップ環境](/ja/installation/desktop_environments/)
 - [ブートマネージャー](/ja/installation/boot_managers/)
-- [カーネルフレーバー](/ja/features/kernel#variants)
+- [カーネルフレーバー](/ja/features/kernel#バリアント)
 - [ファイルシステム](/ja/installation/filesystem)
 - [カスタムパッケージの自動インストール](https://github.com/CachyOS/cachyos-calamares/blob/cachyos-limine-qt6/src/modules/netinstall/netinstall.yaml)
 
@@ -56,7 +56,7 @@ CachyOS はシステムの管理をシンプルにし、使い心地を良くす
 以下は現在 CachyOS が開発・メンテナンスしているアプリケーションの一覧です。
 
 -   **[CachyOS Hello](https://github.com/CachyOS/CachyOS-Welcome):**  チューニングやトラブルシューティング、パッケージのインストールを行うウェルカムアプリケーション
--   **[CachyOS パッケージインストーラー](https://github.com/CachyOS/packageinstaller):** アプリケーションをかんたんにインストールできるグラフィカルユーザーインターフェース (GUI)
+-   **[CachyOS パッケージインストーラー](https://github.com/CachyOS/packageinstaller):** パッケージのインストールと削除、システムの更新、AUR のビルドスクリプトの確認、Flatpak と AppImage の管理ができます。
 -   **[CachyOS カーネルマネージャー](https://github.com/CachyOS/kernel-manager):** リポジトリからカーネルをインストールしたり、自分でカーネルを設定したり、`sched-ext` フレームワークを管理することができるツール
 -   **[cachyos-rate-mirrors](https://github.com/CachyOS/rate-mirrors):** `pacman` の Arch と CachyOS のミラーを自動でランク付けして、パッケージのダウンロード速度を最適化するツール
 -   **[systemd-boot-manager](https://github.com/CachyOS/systemd-boot-manager):** `systemd-boot` の新しいブートエントリを自動生成するツール、設定は `/etc/sdboot-manage.conf` からかんたんに行える
