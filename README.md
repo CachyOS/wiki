@@ -52,69 +52,137 @@ Happy contributing!
 
 ## 🧑‍🤝‍🧑 Translations
 
-We are always open to community members adding new translations to the wiki. This helps **immensely** for non-English speakers.
+We are always open to community members contributing new translations to the CachyOS Wiki. This helps **immensely** for non-English speakers.
 
-You can use the localization tracker at [https://wiki.cachyos.org/localization](https://wiki.cachyos.org/localization) to see the status of our existing translations.
+You can use our [localization tracker](https://wiki.cachyos.org/localization/) to check the status of existing translations and see which pages need attention.
 
 ### Getting started
 
-Firstly, you need to add your language to the list of available locales to the site. This is done in `lunaria.config.json`.
-Please refer to the [ISO 639-1 list of language codes](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes#Table).
+If you want to contribute to an existing translation, you can simply start translating pages in the corresponding language directory.
 
-```jsonc
-// lunaria.config.json
-//...
-"locales": [
-  {
-    "label": "Your Language",
-    "lang": "xx", // Refer to two-letter language codes from the ISO 639-1 list linked above.
-  }
-];
-//...
-```
+If you want to introduce a new language, you first need to register it in `lunaria.config.mjs`.
 
-Next, you can start adding your own translations. To do this, add a subdirectory to `src/content/docs` with your two-letter language code.
+Please refer to the [ISO 639-1 list of language codes](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes#Table) when choosing your language code.
 
-```sh
-├── astro.config.mjs
-├── src
-│   └── content
-│       └── i18n
-│           └── xx.json # Your language code
-│       └── docs
-│           ├── cachyos_basic
-│           │   ├── download.mdx
-│           │   └── why_cachyos.md
-│           └── xx # Your language code
-│               └── cachyos_basic
-│                   ├── download.mdx
-│                   └── why_cachyos.md
-└── tsconfig.json
-```
+Add your language to the `locales` array:
 
-Now you can start adding your own translations.
+```js
+// lunaria.config.mjs
 
-As a final step, you want your translated page to be indexed, this is done again in our `astro.config.mjs`
+export default defineConfig({
+  // ...
 
-```mjs
-// astro.config.mjs
-
+  locales: [
+    // Existing locales...
     {
-        label: 'Why CachyOS?',
-        translations: {
-        xx: '<why-cachyos-in-yourlanguage>',
-        },
-        link: 'cachyos_basic/why_cachyos',
+      label: 'Your Language',
+      lang: 'xx', // Two-letter ISO 639-1 language code.
     },
+  ],
+
+  // ...
+});
 ```
 
-Please refer to our [basic guide](#basic-guide) for committing and pushing changes.
-When you're done, you can open a [pull request](https://github.com/CachyOS/wiki/compare).
+Replace `xx` with your language's two-letter code and `Your Language` with its native name.
+
+The corresponding Starlight locale is generated automatically from this configuration, so no additional locale registration in `astro.config.mjs` is necessary.
+
+You should also add the corresponding translation strings to `src/content/i18n/xx.json`, following the existing language files.
+
+### Adding translated pages
+
+All English source documentation lives directly inside `src/content/docs/`. Translations are stored in language-specific subdirectories within that same directory.
+
+To add a translation, create a directory using your language code and mirror the directory structure of the original English documentation.
+
+For example:
+
+```text
+src/
+└── content/
+    ├── i18n/
+    │   ├── en.json
+    │   └── xx.json
+    └── docs/
+        ├── cachyos_basic/
+        │   ├── download.mdx
+        │   └── why_cachyos.md
+        ├── installation/
+        │   └── ...
+        ├── xx/
+        │   ├── cachyos_basic/
+        │   │   ├── download.mdx
+        │   │   └── why_cachyos.md
+        │   └── installation/
+        │       └── ...
+        └── ...
+```
+
+**Important:** Keep the original directory structure and filenames intact. For example:
+
+- English: `src/content/docs/cachyos_basic/why_cachyos.md`
+- Translation: `src/content/docs/xx/cachyos_basic/why_cachyos.md`
+
+This allows Lunaria to automatically associate translated pages with their English source documents.
+
+You do not need to create an `en/` directory for English documentation.
+
+### Translating navigation
+
+The wiki has two navigation areas that contributors should be aware of:
+
+**Left sidebar (Site navigation)**
+
+The left sidebar contains the wiki's main navigation structure, including categories and page links.
+
+Its labels are configured manually in `astro.config.mjs` through the `translations` property.
+
+When introducing a new language, add its corresponding translations to the relevant sidebar entries.
+
+For example:
+
+```js
+{
+  label: 'Why CachyOS?',
+  translations: {
+    xx: 'Why CachyOS? in your language',
+  },
+  link: 'cachyos_basic/why_cachyos',
+},
+```
+
+You do not need to add a translation for every entry immediately, but entries without a translation will continue to use their original English labels.
+
+**Right sidebar (Table of contents)**
+
+The right sidebar is generated automatically from the headings within each page.
+
+To translate it, simply translate the headings in your Markdown or MDX document while keeping their original structure and meaning.
+
+No additional navigation configuration is required for the right sidebar.
+
+### Submitting your contribution
+
+Please refer to our [basic guide](#basic-guide) for instructions on committing and pushing changes.
+
+Once your translations are ready, open a [pull request](https://github.com/CachyOS/wiki/compare).
 
 Happy translating!
 
 ### Keeping translations up to date
 
-Lunaria tracks whether a translated page is up to date by comparing the **last git commit date** of the source (English) file against the corresponding translated file. If the source file has been updated more recently than the translation, a "this page is outdated" banner is shown at the top of the translated page.
+Lunaria tracks whether a translated page is up to date by comparing the **last Git commit date** of the English source file against the corresponding translated file.
 
-This means that simply editing a translation file is not enough — the change must be **committed** so git records a new modification date. Likewise, whenever an English source page is updated and committed, any translated versions will start showing the outdated banner until their translations are updated and committed too.
+If the English source has been updated more recently than its translation, Lunaria marks the translation as outdated. The wiki then displays an "This page is outdated" banner at the top of the translated page.
+
+This means that simply editing a translation file is not enough — the changes must be **committed** so Git can record the modification date.
+
+Likewise, whenever an English source page is updated and committed, its translated versions will become outdated until their translations are updated and committed as well.
+
+You can use the [localization tracker](https://wiki.cachyos.org/localization/) to identify outdated translations and prioritize which pages need updating.
+This means that simply editing a translation file is not enough — the changes must be **committed** so Git can record the modification date.
+
+Likewise, whenever an English source page is updated and committed, its translated versions will become outdated until their translations are updated and committed as well.
+
+You can use the [localization tracker](https://wiki.cachyos.org/localization/) to identify outdated translations and prioritize which pages need updating.
