@@ -309,6 +309,80 @@ NVIDIA's [open kernel modules](https://github.com/NVIDIA/open-gpu-kernel-modules
 
 It's generally recommended to test the GSP firmware after each new NVIDIA driver installation, as it often introduces beneficial features. Moreover, NVIDIA primarily started conducting QA testing using the GSP firmware.
 
+### Wayland Animation Stutter After Idling (Open Kernel Modules)
+
+When using NVIDIA's open kernel modules (where GSP firmware cannot be disabled), aggressive idle power management can drop the GPU core clock to around `210–465 MHz` (`P4`/`P5`/`P8`) after a few seconds of desktop inactivity. Triggering short Wayland animations (such as minimizing/restoring windows or dock pop-ups on high-refresh-rate displays) can then stutter noticeably before the GPU ramps its clocks back up.
+
+You can test whether low idle clocks are the cause by raising the minimum graphics clock floor temporarily:
+
+```sh
+# Check current P-state and clocks while idle
+nvidia-smi --query-gpu=pstate,clocks.gr,clocks.mem,power.draw --format=csv
+
+# Query your GPU's maximum graphics clock and test a higher floor (e.g. 900 MHz)
+MAX_CLK=$(nvidia-smi --query-gpu=clocks.max.graphics --format=csv,noheader,nounits | head -n1)
+sudo nvidia-smi --lock-gpu-clocks=900,"$MAX_CLK"
+```
+
+:::note
+Locking the minimum graphics clock allows memory clocks to still drop to idle levels (e.g. `810 MHz` in `P5`) with minimal idle power impact, unlike forcing `P0` maximum performance. You can tune `900` down (e.g. `700–850`) if your GPU remains smooth at a lower floor.
+:::
+
+Because clock locks reset after reboots and suspend/hibernate cycles, enable `nvidia-persistenced` and persist the clock floor with two `systemd` oneshot units (replace `MAX_CLK` with the value returned above):
+
+```sh
+sudo systemctl enable --now nvidia-persistenced.service
+```
+
+`/etc/systemd/system/nvidia-min-clock.service`
+
+```ini
+[Unit]
+Description=Set NVIDIA minimum graphics clock to prevent GSP Wayland stutter
+After=nvidia-persistenced.service multi-user.target
+Wants=nvidia-persistenced.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/nvidia-smi --lock-gpu-clocks=900,MAX_CLK
+ExecStop=/usr/bin/nvidia-smi --reset-gpu-clocks
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`/etc/systemd/system/nvidia-min-clock-resume.service`
+
+```ini
+[Unit]
+Description=Re-apply NVIDIA minimum graphics clock after suspend or hibernate
+After=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target nvidia-resume.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nvidia-smi --lock-gpu-clocks=900,MAX_CLK
+
+[Install]
+WantedBy=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+```
+
+Enable both units:
+
+```sh
+sudo systemctl daemon-reload
+sudo systemctl enable --now nvidia-min-clock.service
+sudo systemctl enable nvidia-min-clock-resume.service
+```
+
+To revert back to default dynamic clocking at any time:
+
+```sh
+sudo systemctl disable --now nvidia-min-clock.service nvidia-min-clock-resume.service
+sudo rm -f /etc/systemd/system/nvidia-min-clock.service /etc/systemd/system/nvidia-min-clock-resume.service
+sudo systemctl daemon-reload
+```
+
 ## Audio and Software Enhancements
 
 ### Enhancing Laptop Speaker Sound
