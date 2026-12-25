@@ -49,6 +49,7 @@ export default defineConfig({
     { label: 'Ελληνικά', lang: 'el' },
     { label: 'Español', lang: 'es' },
     { label: 'Français', lang: 'fr' },
+    { label: 'Magyar', lang: 'hu' },
     { label: '日本語', lang: 'ja' },
     { label: '한국어', lang: 'ko' },
     { label: 'Polski', lang: 'pl' },
