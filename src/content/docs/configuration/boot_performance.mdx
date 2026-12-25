@@ -1,0 +1,145 @@
+---
+title: Boot Performance
+description: Measure your boot time, find what slows it down, and fix the common causes
+tableOfContents:
+  minHeadingLevel: 1
+  maxHeadingLevel: 4
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Introduction
+
+Boot time is made up of separate phases, and each one is measured differently. Before changing
+anything, find out where the time actually goes — on most systems the slowest phase is not where
+people expect.
+
+## Measuring the boot time
+
+Run this after a fresh reboot:
+
+```bash
+systemd-analyze
+```
+
+Example output:
+
+```text
+Startup finished in 7.396s (firmware) + 5.642s (loader) + 828ms (kernel) + 15.635s (initrd) + 12.947s (userspace) = 42.450s
+graphical.target reached after 12.946s in userspace.
+```
+
+What each phase means:
+
+- **firmware** — time spent in the BIOS/UEFI before the bootloader starts. Only changed in your
+  machine's firmware setup (Fast Boot, hardware initialization).
+- **loader** — the bootloader itself (GRUB, systemd-boot, Limine), including its menu timeout.
+  See [Boot Manager Configuration](/configuration/boot_manager_configuration).
+- **kernel** — the Linux kernel decompressing and starting.
+- **initrd** — the initramfs: it unlocks encrypted disks, loads storage drivers and mounts the
+  real root filesystem. On systems with full-disk encryption this is often the largest phase.
+- **userspace** — systemd and services up to the graphical target. This is the phase you can
+  tune the most.
+
+:::note
+The second line (`graphical.target reached after ...`) counts only the userspace phase. It is
+normally much smaller than the total, because the total adds firmware, loader, kernel and initrd
+on top.
+:::
+
+## Finding the slow units
+
+### The critical chain
+
+```bash
+systemd-analyze critical-chain
+```
+
+This shows the chain of units that determined when the target was reached, one dependency at a
+time. The `@` is when the unit started, the `+` is how long the unit itself took:
+
+```text
+graphical.target @12.946s
+└─multi-user.target @12.946s
+  └─smb.service @12.854s +91ms
+    └─nmb.service @8.249s +4.602s
+      └─network-online.target @8.247s
+        └─network.target @8.247s
+          └─wpa_supplicant.service @8.198s +48ms
+```
+
+Read it bottom-up: here the chain waited for `wpa_supplicant`, then `network-online.target`, then
+`nmb` took 4.6 seconds of its own — the units at the **top** of the chain are the ones that
+finished last.
+
+### All units by duration
+
+```bash
+systemd-analyze blame | head -20
+```
+
+Lists every unit sorted by how long it took to start. `systemd-analyze blame` only shows units
+that have a start time; it does not show dependencies, which is why you check it together with
+`critical-chain`.
+
+## Common causes
+
+### NetworkManager-wait-online
+
+`NetworkManager-wait-online.service` blocks boot until NetworkManager reports the connection as
+fully configured. On Wi-Fi this can add 10–30 seconds, and if nothing at boot actually needs the
+network, it is pure waiting.
+
+Check its state:
+
+```bash
+systemctl status NetworkManager-wait-online.service
+systemctl is-enabled NetworkManager-wait-online.service
+```
+
+If nothing on your system needs the network during boot (network shares, iSCSI, network-mounted
+`/home`), you can disable it:
+
+```bash
+sudo systemctl disable NetworkManager-wait-online.service
+```
+
+:::caution
+Only do this if you have no boot-time network dependencies. Systems that mount NFS/CIFS shares or
+use network-based VPN/DNS setup at boot may fail or hang later in the boot if this is disabled.
+:::
+
+### Long initrd phase
+
+If the initrd phase is large, check what happened inside it:
+
+```bash
+journalctl -b | grep -iE "run-init|waiting for|cryptsetup|Timeout"
+```
+
+Typical causes:
+
+- **Disk encryption (LUKS)** — waiting for the passphrase is included in this phase; entering it
+  faster is the only real gain.
+- **Waiting for devices** — a missing or slow disk/USB device can make the initramfs wait for a
+  timeout before continuing.
+- **A large initramfs** — `lsinitcpio /boot/initramfs-*.img` shows what was packed in; see the
+  [Arch Wiki](https://wiki.archlinux.org/title/Initramfs) for trimming it.
+
+### Files checked at boot after an unclean shutdown
+
+If the previous shutdown was not clean (power loss, hard reset), the filesystem check runs at the
+next boot and adds time — once. A recurring dirty-bit warning points at the shutdown path, not at
+the boot itself: check that no service is blocking shutdown and use the desktop's normal shutdown.
+
+## After making changes
+
+Reboot and run `systemd-analyze` again to compare. Keep a note of the numbers before and after —
+some changes (like disabling `NetworkManager-wait-online`) only show their effect on the next
+clean boot.
+
+## Further reading
+
+- [Boot Manager Configuration](/configuration/boot_manager_configuration) — bootloader menu timeouts
+- [Frequently Asked Questions](/cachyos_basic/faq) — gathering logs with `journalctl`
+- [Arch Wiki: systemd](https://wiki.archlinux.org/title/Systemd) — `systemd-analyze` in depth

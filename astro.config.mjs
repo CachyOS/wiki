@@ -635,6 +635,10 @@ export default defineConfig({
               link: 'configuration/boot_manager_configuration',
             },
             {
+              label: 'Boot Performance',
+              link: 'configuration/boot_performance',
+            },
+            {
               label: 'Btrfs Snapshots',
               translations: {
                 cs: 'Btrfs snapshoty',
