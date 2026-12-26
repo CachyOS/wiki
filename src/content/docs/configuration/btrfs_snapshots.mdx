@@ -236,10 +236,47 @@ EMPTY_PRE_POST_MIN_AGE="1800"
 </details>
 
 :::caution
-CachyOS's default Snapper configuration only covers the root subvolume (`/`). If you have other subvolumes that you want to manage with Snapper, you'll need to create separate configurations for each of them.
-
-This configuration requires a revision to increase it's effectiveness.
+CachyOS's default Snapper configuration only covers the root subvolume (`/`). If you have other subvolumes that you want to manage with Snapper, you'll need to create separate configurations for each of them — see [Adding configurations for other subvolumes](#adding-configurations-for-other-subvolumes) below.
 :::
+
+### Adding configurations for other subvolumes
+
+CachyOS ships subvolumes for `/home`, `/root`, `/srv`, `/var/cache`, `/var/tmp` and `/var/log`, but only `/` gets a Snapper configuration by default. To manage another one — `/home` being the most common — create a config for it:
+
+```bash
+sudo snapper --config home create-config /home
+```
+
+The name after `--config` becomes the file in `/etc/snapper/configs/` (`home` in this case), and the argument is the subvolume (or mount point) to snapshot. Verify it was created:
+
+```bash
+sudo snapper list-configs
+```
+
+```text
+Config │ Subvolume
+───────┼──────────
+root   │ /
+home   │ /home
+```
+
+The new config starts from snapper's shipped template, which has `TIMELINE_CREATE="yes"` — timeline (hourly/daily) snapshots are **on** for the new config, unlike the tuned `root` config shown above. If you followed the [Automatic Snapshots Cleanup Setup](#automatic-snapshots-cleanup-setup) for `root`, apply the same retention values to the new config so both are cleaned up the same way:
+
+```bash
+sudo nano /etc/snapper/configs/home
+```
+
+Set the same limits as your `root` config (for example `NUMBER_LIMIT="10"`, `NUMBER_LIMIT_IMPORTANT="10"`, `NUMBER_MIN_AGE="3600"`), or turn timeline snapshots off entirely with `TIMELINE_CREATE="no"` if you only want pre/post pairs from `snap-pac`.
+
+:::note
+Snapper creates a `.snapshots` directory inside each configured subvolume (`/home/.snapshots` for the config above). If you back up `/home`, exclude that directory to avoid copying snapshots of the data being backed up.
+:::
+
+To remove a configuration later (this deletes the config **and all snapshots it holds**):
+
+```bash
+sudo snapper --config home delete-config
+```
 
 Here is a list of the most common Snapper commands.
 
