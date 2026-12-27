@@ -1,0 +1,182 @@
+---
+title: Разработка на CachyOS
+description: Компилатори, линкери, настройки за Rust билдове, debug символи и по-бърз memory allocator за разработка на софтуер на CachyOS
+tableOfContents:
+  minHeadingLevel: 1
+  maxHeadingLevel: 4
+---
+
+import { Tabs, TabItem, LinkButton } from '@astrojs/starlight/components';
+
+CachyOS изгражда хранилищата си за `x86-64-v3`, `x86-64-v4` или `znver4` с LTO (вижте [Оптимизирани хранилища](/features/optimized_repos)) и доставя `makepkg.conf`, който изгражда AUR пакети с `-march=native -O3` и LTO. Останалата част от настройката за разработка — clang и mold, настройките за Rust билдове, debug символите и по-бързият allocator — добавяте сами.
+
+## Инструментариуми (Toolchains)
+
+`base-devel` вече е инсталиран по подразбиране, така че липсват само clang, LLVM и mold:
+
+```sh
+sudo pacman -S clang llvm mold
+```
+
+За Rust използвайте `rustup` вместо пакета `rust`. Секцията за Cranelift по-долу се нуждае от nightly до stable:
+
+```sh
+sudo pacman -S rustup
+rustup default stable
+```
+
+## mold
+
+[mold](https://github.com/rui314/mold) линква няколко пъти по-бързо от GNU ld. gcc и clang го избират с `-fuse-ld=mold`:
+
+```sh
+clang -fuse-ld=mold -o hello hello.c
+gcc -fuse-ld=mold -o hello hello.c
+```
+
+Къде отива този флаг зависи от build системата:
+
+<Tabs>
+  <TabItem label="CMake">
+    ```sh
+    cmake -B build -DCMAKE_LINKER_TYPE=MOLD
+    ```
+  </TabItem>
+  <TabItem label="Meson">
+    ```sh
+    CC_LD=mold CXX_LD=mold meson setup build
+    ```
+  </TabItem>
+  <TabItem label="mold -run">
+    `mold -run` обгражда билда и пренасочва всяко извикване на `ld` към mold, за build системи, които не expose-ват линкер флаг:
+    ```sh
+    mold -run make
+    mold -run ninja -C build
+    ```
+  </TabItem>
+</Tabs>
+
+## makepkg и AUR
+
+makepkg компилира с `-march=native -O3`, `-fno-plt`, `_FORTIFY_SOURCE=3` и LTO, а `-j` е зададен на броя нишки. Пакет, изграден по този начин, работи само на CPU със същите разширения на набора инструкции, затова не го копирайте на друга машина.
+
+makepkg чете drop-in файлове от `/etc/makepkg.conf.d/` след основния файл. CachyOS доставя там `rust.conf`, който задава `-C target-cpu=native`. Ваш собствен drop-in превключва AUR билдовете към clang и mold, без да пипа основния файл. makepkg експортва само собствените си build променливи, затова `CC` и `CXX` се нуждаят от `export`:
+
+```sh title="/etc/makepkg.conf.d/clang.conf"
+export CC=clang
+export CXX=clang++
+LDFLAGS+=" -fuse-ld=mold"
+# clang третира -flto=auto по подразбиране на makepkg като пълен LTO; ThinLTO линква по-бързо
+LTOFLAGS="-flto=thin"
+```
+
+Не всеки пакет се изгражда с clang, а PKGBUILD, който налага gcc, получава `-flto=thin`, което gcc отхвърля. Преместете drop-in файла настрана за такива билдове. Същите редове в `~/.config/pacman/makepkg.conf`, който makepkg source-ва последно, важат само за вашия потребител.
+
+:::note
+clang приема всеки флаг в `/etc/makepkg.conf`. Ако добавите свои, уверете се, че и двата компилатора ги приемат, иначе проверките за конфигурация се провалят с грешки, които нямат нищо общо с флага.
+:::
+
+## Rust
+
+Поставете настройките по-долу в `~/.cargo/config.toml` за всички проекти или в `.cargo/config.toml` на даден проект за един. cargo ги игнорира винаги, когато е зададена променливата на средата `RUSTFLAGS`, която makepkg задава чрез `rust.conf`, така че AUR билдовете запазват флаговете на makepkg.
+
+### mold като линкер
+
+От Rust 1.90 rustc линква `x86_64-unknown-linux-gnu` с вградения си lld по подразбиране. Един линк аргумент го заменя:
+
+```toml title="~/.cargo/config.toml"
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "link-arg=-fuse-ld=mold"]
+```
+
+`cargo rustc -- --print link-args` показва командния ред на линкера, а `readelf -p .comment target/debug/<binary>` показва името на линкера, който е произвел двоичния файл. Ако предпочитате rustc да не добавя своите lld флагове изобщо, `-C linker-features=-lld` изключва вградения lld. Този флаг е стабилен на тази цел от 1.90.
+
+### Целеви CPU
+
+`-C target-cpu=native` е Rust страната на `-march=native` и носи същото ограничение: не го включвайте в нищо, което разпространявате.
+
+```toml title="~/.cargo/config.toml"
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "link-arg=-fuse-ld=mold", "-C", "target-cpu=native"]
+```
+
+### Cranelift за debug билдове
+
+[Cranelift backend](https://github.com/rust-lang/rustc_codegen_cranelift) компилира неоптимизиран код по-бързо от LLVM. Нуждае се от nightly:
+
+```sh
+rustup toolchain install nightly
+rustup component add rustc-codegen-cranelift-preview --toolchain nightly
+```
+
+Включете го само за `dev` профила, за да минават release билдовете през LLVM:
+
+```toml title=".cargo/config.toml"
+[unstable]
+codegen-backend = true
+
+[profile.dev]
+codegen-backend = "cranelift"
+```
+
+Поставете това в конфигурацията на проекта, а не в глобалната, освен ако не използвате nightly навсякъде, защото stable cargo отхвърля ключа `codegen-backend` в профил. Unwinding е експериментален в Cranelift, затова тест, който разчита на `catch_unwind`, може да се провали там и да мине под LLVM. Пуснете го отново с `CARGO_PROFILE_DEV_CODEGEN_BACKEND=llvm`.
+
+The Rust Performance Book покрива build конфигурацията и профилирането по-задълбочено:
+
+<LinkButton icon="external" href="https://nnethercote.github.io/perf-book/introduction.html">The Rust Performance Book</LinkButton>
+
+## debuginfod
+
+CachyOS управлява [debuginfod](https://sourceware.org/elfutils/Debuginfod.html) сървър на `https://debuginfod.cachyos.org`, а `cachyos-settings` го регистрира в `/etc/debuginfod/` до този на Arch. С двата URL адреса в `DEBUGINFOD_URLS`, gdb, perf и valgrind изтеглят debug символи и изходен код за пакети от хранилищата при поискване. bash и zsh получават променливата от `/etc/profile.d/`, който `libelf` доставя. fish, обвивката по подразбиране на CachyOS, я получава от пакета `debuginfod`, който valgrind също изисква, затова го инсталирайте:
+
+```sh
+sudo pacman -S debuginfod
+```
+
+Отворете нов login shell и проверете:
+
+```sh
+echo $DEBUGINFOD_URLS
+```
+
+Отпечатва двата URL адреса. gdb пита веднъж на сесия дали може да се свърже със сървърите. За да пропуснете въпроса, включете го в `~/.gdbinit`:
+
+```text title="~/.gdbinit"
+set debuginfod enabled on
+```
+
+`debuginfod-find` тества настройката без debugger:
+
+```sh
+debuginfod-find debuginfo /usr/bin/bash
+```
+
+Отпечатва пътя до кеширания debug файл. Кешът живее в `~/.cache/debuginfod_client`.
+
+## mimalloc
+
+Програми, които заделят много малки обекти от много нишки — компилатори и Qt или GTK приложения например — работят с няколко процента по-бързо с [mimalloc](https://github.com/microsoft/mimalloc), отколкото с malloc на glibc, и използват малко повече памет. Измерете, преди да го запазите.
+
+`LD_PRELOAD` го зарежда във всяка динамично линкната програма без прекомпилация:
+
+```sh
+sudo pacman -S mimalloc
+LD_PRELOAD=/usr/lib/libmimalloc.so ./my-program
+```
+
+`MIMALLOC_VERBOSE=1` отпечатва опциите му на stderr при стартиране, за да потвърдите, че се е заредил:
+
+```sh
+MIMALLOC_VERBOSE=1 LD_PRELOAD=/usr/lib/libmimalloc.so ls > /dev/null
+```
+
+Не го зареждайте системно чрез `/etc/ld.so.preload`:
+
+- Пакетът доставя само 64-битовата библиотека, така че всяка 32-битова програма, включително Steam, отпечатва безвредно предупреждение от loader-а.
+- Игрите в Steam Linux Runtime контейнер, който включва Proton, не го виждат. Контейнерът има собствен `/etc`, а Windows игрите заделят памет през heap-а на Wine така или иначе.
+- Firefox и Chromium носят собствени allocator-и и не печелят нищо.
+- AddressSanitizer двоични файлове, изградени с gcc, отказват да стартират с друг allocator preloaded, освен ако не зададете `ASAN_OPTIONS=verify_asan_link_order=0`.
+
+README на mimalloc изброява опциите на средата:
+
+<LinkButton icon="external" href="https://github.com/microsoft/mimalloc#environment-options">mimalloc environment options</LinkButton>
