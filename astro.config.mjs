@@ -635,6 +635,10 @@ export default defineConfig({
               link: 'configuration/boot_manager_configuration',
             },
             {
+              label: 'Boot Performance',
+              link: 'configuration/boot_performance',
+            },
+            {
               label: 'Btrfs Snapshots',
               translations: {
                 cs: 'Btrfs snapshoty',
@@ -766,6 +770,24 @@ export default defineConfig({
                 zh: '在 Google Chrome 中启用硬件加速',
               },
               link: 'configuration/enabling_hardware_acceleration_in_google_chrome',
+            },
+            {
+              label: 'Development',
+              translations: {
+                cs: 'Vývoj',
+                de: 'Entwicklung',
+                el: 'Ανάπτυξη',
+                es: 'Desarrollo',
+                fr: 'Développement',
+                ja: '開発',
+                pl: 'Programowanie',
+                ru: 'Разработка',
+                sk: 'Vývoj',
+                pt: 'Desenvolvimento',
+                bg: 'Разработка',
+                zh: '开发',
+              },
+              link: 'configuration/development',
             },
             {
               label: 'Desktop Environments',
