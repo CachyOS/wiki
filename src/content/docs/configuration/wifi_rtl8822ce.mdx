@@ -1,0 +1,176 @@
+---
+title: Realtek RTL8822CE Wi-Fi Instability (PCIe ASPM / RxErr)
+description: Fix Wi-Fi drops and PCIe AER RxErr errors with the rtw88_8822ce driver
+tableOfContents:
+  minHeadingLevel: 1
+  maxHeadingLevel: 4
+---
+
+## Symptoms
+
+- Wi-Fi on the Realtek RTL8822CE (`rtw88_8822ce`, PCI ID `10ec:c822`) drops, stalls or reconnects.
+- The kernel log is flooded with PCIe AER correctable errors:
+
+```bash
+journalctl -k -b --no-pager | grep -c RxErr
+journalctl -k -b --no-pager | grep -iE 'RxErr|aer' | tail
+```
+
+Example lines:
+
+```text
+rtw88_8822ce 0000:09:00.0: PCIe Bus Error: severity=Correctable
+rtw88_8822ce 0000:09:00.0:   [ 0] RxErr             | Receiver    | Physical Layer
+pcieport 0000:00:1d.7: AER: Multiple Correctable Error messages received, first one from 0000:09:00.0
+```
+
+## Cause
+
+The firmware/BIOS leaves PCIe ASPM enabled in the Link Control register (`LNKCTL`) on both
+ends of the link, and on many laptops the ACPI FADT reports `NO_ASPM`, so the kernel never
+touches that state. The `rtw88` driver does not call `pci_disable_link_state()`, and
+`rtw88_pci.disable_aspm=1` only stops the chip-side L1 gating.
+
+Because the kernel leaves firmware state as-is when ASPM is disabled
+(`drivers/pci/pcie/aspm.c`), the kernel command line `pcie_aspm=off` does **not** clear the
+bits the firmware set, so the link keeps entering L1 and generating correctable `RxErr`
+errors.
+
+## Fix
+
+The fix clears the ASPM bits (bits 0-1 of `LNKCTL`, register `CAP_EXP+0x10`) on both the
+Wi-Fi card and its upstream PCIe port.
+
+### 1. Find the card and its upstream port
+
+```bash
+lspci -Dnn | grep -i 10ec:c822
+lspci -tv
+```
+
+### 2. Test at runtime
+
+Replace `<wifi>` and `<port>` with the addresses found above (for example `0000:09:00.0`
+and `0000:00:1d.7`):
+
+```bash
+sudo bash -c '
+wifi=0000:09:00.0
+port=0000:00:1d.7
+
+for d in "$wifi" "$port"; do
+  val=$(setpci -s "$d" CAP_EXP+0x10.w)
+  setpci -s "$d" CAP_EXP+0x10.w=$(printf "%04x" $(( 0x$val & ~3 )))
+done
+'
+
+sudo lspci -vvv -s 0000:09:00.0 | grep 'LnkCtl:'   # ASPM Disabled
+```
+
+### 3. Make it permanent (systemd oneshot)
+
+Create `/usr/local/sbin/rtl8822ce-aspm-off.sh`:
+
+```bash
+#!/usr/bin/env bash
+# Disable PCIe ASPM (L0s/L1) on both ends of the RTL8822CE link.
+# Workaround for the "PCIe Bus Error: severity=Correctable [0] RxErr" storm
+# with the rtw88 driver where firmware leaves ASPM enabled in LNKCTL and the
+# kernel has no ASPM control (ACPI FADT NO_ASPM).
+set -euo pipefail
+
+for devpath in /sys/bus/pci/devices/*; do
+	[ -r "$devpath/vendor" ] || continue
+	[ "$(cat "$devpath/vendor")" = "0x10ec" ] || continue
+	[ "$(cat "$devpath/device")" = "0xc822" ] || continue
+
+	dev=$(basename "$devpath")
+	port=$(readlink -f "$devpath" | xargs dirname | xargs basename)
+
+	for d in "$port" "$dev"; do
+		old=$(setpci -s "$d" CAP_EXP+10.w)
+		new=$(printf '%04x' $(( 0x${old} & ~0x3 )))
+		if [ "$old" != "$new" ]; then
+			setpci -s "$d" CAP_EXP+10.w="$new"
+			logger -t rtl8822ce-aspm-off "ASPM disabled on $d (LNKCTL $old -> $new)"
+		else
+			logger -t rtl8822ce-aspm-off "ASPM already disabled on $d (LNKCTL $old)"
+		fi
+	done
+done
+```
+
+Create `/etc/systemd/system/rtl8822ce-aspm-off.service`:
+
+```ini
+[Unit]
+Description=Disable PCIe ASPM on the RTL8822CE link (rtw88 RxErr workaround)
+After=systemd-udevd.service
+Before=NetworkManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/rtl8822ce-aspm-off.sh
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Enable it:
+
+```bash
+sudo chmod +x /usr/local/sbin/rtl8822ce-aspm-off.sh
+sudo systemctl daemon-reload
+sudo systemctl enable --now rtl8822ce-aspm-off.service
+```
+
+### 4. Optional: driver module options
+
+```bash
+printf 'options rtw88_pci disable_aspm=1\noptions rtw88_core disable_lps_deep=1\n' \
+  | sudo tee /etc/modprobe.d/rtw88_pci.conf
+```
+
+### 5. Optional: disable Wi-Fi power saving
+
+`wifi.powersave` uses the same values as the per-connection property:
+`1` = ignore (default), `2` = disable, `3` = enable.
+
+```ini
+# /etc/NetworkManager/conf.d/wifi-powersave-off.conf
+[connection]
+wifi.powersave = 2
+```
+
+```bash
+sudo systemctl restart NetworkManager
+nmcli connection modify "<connection-name>" 802-11-wireless.powersave 2
+```
+
+## Verify
+
+```bash
+sudo lspci -vvv -s 0000:09:00.0 | grep 'LnkCtl:'      # ASPM Disabled
+sudo lspci -vvv -s 0000:00:1d.7 | grep 'LnkCtl:'      # ASPM Disabled
+iw dev wlan0 get power_save                           # Power save: off
+journalctl -k --since "-10 min" | grep -c RxErr       # 0
+```
+
+## Revert
+
+```bash
+sudo systemctl disable --now rtl8822ce-aspm-off.service
+sudo rm -f /etc/systemd/system/rtl8822ce-aspm-off.service /usr/local/sbin/rtl8822ce-aspm-off.sh
+sudo rm -f /etc/modprobe.d/rtw88_pci.conf /etc/NetworkManager/conf.d/wifi-powersave-off.conf
+sudo systemctl daemon-reload
+sudo systemctl restart NetworkManager
+```
+
+Reboot to let the firmware restore the original `LNKCTL` state.
+
+:::note
+Tested on an HP Pavilion Gaming 15-dk1xxx with CachyOS kernel `7.4.0-3-cachyos`
+(Realtek RTL8822CE, `[10ec:c822]`): the boot that produced 16,114 `RxErr` went to 0 after
+the `LNKCTL` bits were cleared (last error 16:48:36, none afterwards).
+:::
