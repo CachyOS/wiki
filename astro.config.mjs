@@ -809,6 +809,13 @@ export default defineConfig({
                 zh: '桌面环境',
               },
             },
+            {
+              label: 'Realtek RTL8822CE Wi-Fi Fix',
+              translations: {
+                es: 'Arreglo de Wi-Fi Realtek RTL8822CE',
+              },
+              link: 'configuration/wifi_rtl8822ce',
+            },
           ],
         },
         {
